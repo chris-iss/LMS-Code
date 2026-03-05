@@ -1,0 +1,283 @@
+{% comment %}
+  The default theme page layout
+{% endcomment %}
+
+<!DOCTYPE html>
+<!--
+
+@@@@@@@@@@@@@    @@          @@    @@    @@@       @@    @@@     @@@    @@@    @@@@@@@@@@@    @@@       @@@@@@@@@@
+     @@@         @@          @@    @@    @@@@@     @@    @@@    @@@     @@@    @@             @@@      @@@      @@@
+     @@@         @@          @@    @@    @@ @@@    @@    @@@   @@@      @@@    @@             @@@     @@
+     @@@         @@@@@@@@@@@@@@    @@    @@  @@@   @@    @@@  @@@       @@@    @@             @@@    @@
+     @@@         @@@@@@@@@@@@@@    @@    @@   @@@@ @@    @@@  @@@       @@@    @@@@@@@@@@@    @@@    @@
+     @@@         @@          @@    @@    @@    @@@ @@    @@@   @@@      @@@    @@             @@@     @@@
+     @@@         @@          @@    @@    @@      @@@@    @@@    @@@     @@@    @@             @@@      @@@@      @@
+     @@@         @@          @@    @@    @@       @@@    @@@     @@@    @@@    @@             @@@       @@@@@@@@@@
+
+    Everything you need to create and launch learning products on your own site [ https://www.thinkific.com ]
+-->
+<html lang="{{site.locale}}">
+  <head>
+    <script>
+    const excludeEmail = [
+  "jennifer.treacy@powerni.co.uk", 
+  "christian+test18@instituteofsustainabilitystudies.com"
+].map(e => e.toLowerCase());
+
+    const getUserEmail = localStorage.getItem("u-email")
+    
+    if (!excludeEmail.includes(getUserEmail)) {
+        (function () {
+          var dashboardPath = "/pages/student-homepage"; // Custom dashboard path
+          var loginPath = "/users/sign_in"; // Login page path
+          var expressSignInPath = "/users/express_signin"; // New user password setup page
+          var passwordResetPath = "/users/password/edit"; // Exclude password reset page
+          var enrollmentPath = "/enrollments"; // Enrollment page
+          
+          
+          // Function to redirect to the dashboard
+          function redirectToDashboard() {
+              //console.log("🚀 Redirecting user before enrollment page loads...");
+              sessionStorage.setItem("visitedDashboard", "true");
+              window.location.replace("https://courses.instituteofsustainabilitystudies.com" + dashboardPath);
+          }
+    
+          // **Redirect only if the user is logging in for the first time**
+          if (!sessionStorage.getItem("visitedDashboard")) {
+              if (window.location.pathname === enrollmentPath) {
+                  redirectToDashboard();
+              }
+    
+              document.addEventListener("DOMContentLoaded", function () {
+                  var hasVisitedDashboard = sessionStorage.getItem("visitedDashboard");
+    
+                  // Redirect only if the user hasn't been redirected before & is not on excluded pages
+                  if (
+                      !hasVisitedDashboard &&
+                      window.location.pathname !== dashboardPath &&
+                      window.location.pathname !== loginPath &&
+                      !window.location.pathname.startsWith(expressSignInPath) &&
+                      !window.location.pathname.includes(passwordResetPath)
+                  ) {
+                      redirectToDashboard();
+                  }
+              });
+          } else {
+              console.log("✅ User already visited dashboard - Allowing normal navigation.");
+          }
+      })();
+  
+      /* Redirect Community Dashboard to Homepage*/
+      if (
+            window.location.href === "https://courses.instituteofsustainabilitystudies.com/enrollments" ||
+            window.location.href === "https://courses.instituteofsustainabilitystudies.com/enrollments/"
+        ) {
+            window.location.replace("https://courses.instituteofsustainabilitystudies.com/pages/student-homepage");
+      }
+      
+    } else {
+        (function () {
+          var dashboardPath = "/pages/student-dashboard"; // Custom dashboard path
+          var loginPath = "/users/sign_in"; // Login page path
+          var expressSignInPath = "/users/express_signin"; // New user password setup page
+          var passwordResetPath = "/users/password/edit"; // Exclude password reset page
+          var enrollmentPath = "/enrollments"; // Enrollment page
+          
+          
+          // Function to redirect to the dashboard
+          function redirectToDashboard() {
+              //console.log("🚀 Redirecting user before enrollment page loads...");
+              sessionStorage.setItem("visitedDashboard", "true");
+              window.location.replace("https://courses.instituteofsustainabilitystudies.com" + dashboardPath);
+          }
+    
+          // **Redirect only if the user is logging in for the first time**
+          if (!sessionStorage.getItem("visitedDashboard")) {
+              if (window.location.pathname === enrollmentPath) {
+                  redirectToDashboard();
+              }
+    
+              document.addEventListener("DOMContentLoaded", function () {
+                  var hasVisitedDashboard = sessionStorage.getItem("visitedDashboard");
+    
+                  // Redirect only if the user hasn't been redirected before & is not on excluded pages
+                  if (
+                      !hasVisitedDashboard &&
+                      window.location.pathname !== dashboardPath &&
+                      window.location.pathname !== loginPath &&
+                      !window.location.pathname.startsWith(expressSignInPath) &&
+                      !window.location.pathname.includes(passwordResetPath)
+                  ) {
+                      redirectToDashboard();
+                  }
+              });
+          } else {
+              console.log("✅ User already visited dashboard - Allowing normal navigation.");
+          }
+      })();
+  
+  }
+  
+ 
+</script>
+
+
+    {{ required_header_content }}
+    {% include 'meta_tags' %}
+    {% include 'page_wide_css' %}
+    {% include 'theme_wide_css' %}
+  </head>
+
+  <body class="{{ page.page_identifier | kebab_case }} {{ theme.preset_name | kebab_case }}">
+      {% if site.current_user %}
+          <div id="user-email" data-email="{{ site.current_user.email }}" style="display: none;"></div>
+          {% if site.current_user %}
+              <script>
+                  document.addEventListener("DOMContentLoaded", function () {
+                      console.log("✅ User is logged in - Dashboard redirection logic active.");
+                  });
+                  
+                  var currentUserEmail = "{{ site.current_user.email }}";
+                  localStorage.setItem("u-email", currentUserEmail)
+              </script>
+          {% endif %}
+      {% else %}
+          <script>
+              console.log("⚠️ No user is logged in.");
+          </script>
+      {% endif %}
+
+    {% section 'page_header' %}
+    {{ content_for_layout }}
+    {% section 'footer' %}
+    {{ required_footer_content }}
+    {% include 'site_wide_script' %}
+    {% include 'theme_wide_script' %}
+    <div class="overlay"></div>
+    
+
+  </body>
+</html>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Set user email from template if available
+        {% if site.current_user %}
+            var currentUserEmail = "{{ site.current_user.email }}";
+            localStorage.setItem("u-email", currentUserEmail);
+        {% endif %}
+    
+      
+            var dashboardPath = "/pages/student-homepage"; // Custom dashboard path
+            var loginPath = "/users/sign_in"; // Login page path
+            var expressSignInPath = "/users/express_signin"; // New user password setup page
+            var passwordResetPath = "/users/password/edit"; // Exclude password reset page
+            var enrollmentPath = "/enrollments"; // Enrollment page
+    
+            function redirectToDashboard() {
+                sessionStorage.setItem("visitedDashboard", "true");
+                window.location.replace("https://courses.instituteofsustainabilitystudies.com" + dashboardPath);
+            }
+    
+            // Only if user is logging in for the first time
+            if (!sessionStorage.getItem("visitedDashboard")) {
+                if (window.location.pathname === enrollmentPath) {
+                    redirectToDashboard();
+                }
+    
+                // Redirect after DOM loaded, only if not on excluded pages
+                var hasVisitedDashboard = sessionStorage.getItem("visitedDashboard");
+                if (
+                    !hasVisitedDashboard &&
+                    window.location.pathname !== dashboardPath &&
+                    window.location.pathname !== loginPath &&
+                    !window.location.pathname.startsWith(expressSignInPath) &&
+                    !window.location.pathname.includes(passwordResetPath)
+                ) {
+                    redirectToDashboard();
+                }
+            } else {
+                console.log("✅ User already visited dashboard - Allowing normal navigation.");
+            }
+    
+            // Redirect Community Dashboard to Homepage
+            if (
+                window.location.href === "https://courses.instituteofsustainabilitystudies.com/enrollments" ||
+                window.location.href === "https://courses.instituteofsustainabilitystudies.com/enrollments/"
+            ) {
+                window.location.replace("https://courses.instituteofsustainabilitystudies.com/pages/student-homepage");
+            }
+    
+    });
+    </script>
+
+
+
+
+
+
+
+
+
+
+// Custom-Client-Says-Slider.js
+function enqueue_swiper_scripts() {
+    wp_enqueue_script('swiper-js', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js', array(), null, true);
+    wp_enqueue_style('swiper-css', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css', array(), null, 'all');
+}
+add_action('wp_enqueue_scripts', 'enqueue_swiper_scripts');
+
+function custom_slider_script() {
+    ?>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let swiper = new Swiper(".mySwiper", {
+                loop: true,
+                slidesPerView: 1,
+                spaceBetween: 20,
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                autoplay: {
+                    delay: 10000, 
+                    disableOnInteraction: false, 
+                },
+                effect: "slide",
+                speed: 1000,
+                grabCursor: true,
+            });
+
+            // Handle Video Play Button Clicks
+            document.querySelectorAll(".play-btn").forEach(button => {
+                button.addEventListener("click", function () {
+                    let videoFrame = this.closest(".video").querySelector(".video-frame");
+                    let thumbnail = this.closest(".video-thumbnail");
+
+                    // Hide thumbnail and show video
+                    thumbnail.style.display = "none";
+                    videoFrame.style.display = "block";
+
+                    let video = videoFrame.querySelector("video");
+                    if (video) {
+                        video.play();
+                        swiper.autoplay.stop(); // **Pause Swiper autoplay**
+                        
+                        // When the video ends, restart autoplay
+                        video.addEventListener("ended", function () {
+                            swiper.autoplay.start(); // **Resume Swiper autoplay**
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+    <?php
+}
+add_action('wp_footer', 'custom_slider_script');
+

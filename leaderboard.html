@@ -1,0 +1,3691 @@
+<p>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</p>
+
+<p>
+    <title>Student Dashboard</title>
+</p>
+<!-- Styles -->
+<style>
+   
+    #loading-spinner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgb(1, 22, 28);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+    }
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #ddd;
+        border-top: 5px solid #06c168;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        animation: spin 1s linear infinite;
+    }
+
+    .spinner-logo {
+        width: 30px;
+        /* Adjust size as needed */
+        height: 30px;
+        /* Ensure it's square */
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Prevent horizontal overflow */
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    .footer {
+        margin-top: -40px !important;
+    }
+
+
+    .header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        display: none;
+    }
+
+    .main-content {
+        margin-top: 100px;
+    }
+
+    /* Adjust Logo Size */
+
+    .header__logo img {
+        max-width: 130px !important;
+        height: auto !important;
+    }
+
+    /* Fix Notification Icons */
+
+    .notification-pane-instance {
+        width: 24px !important;
+        height: 24px !important;
+        position: relative !important;
+    }
+
+    /* Resize User Avatar */
+
+    .header__user-avatar {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 50%;
+    }
+
+    /* Adjust Navigation Alignment */
+
+    .header__nav {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 15px !important;
+    }
+
+    /* Fix Dropdown Button */
+
+    .dropdown__toggle-button {
+        font-size: 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px;
+    }
+
+    /* Fix Header Text Alignment */
+
+    .header__nav-item a {
+        font-size: 14px !important;
+        color: white !important;
+    }
+
+    /* Fix Large Notification Icons */
+
+    .header__mobile-menu-wrapper,
+    .header__mobile-button {
+        transform: scale(0.8) !important;
+        max-width: 40px !important;
+    }
+
+    /* Hide the first bell icon */
+
+    .header .notification-pane-instance:first-of-type {
+        display: none !important;
+    }
+
+    main.custom,
+    .rich-text__container,
+    .section__content,
+    .dashboard-container {
+        display: flex;
+        width: 100vw !important;
+        max-width: none !important;
+        margin: 0 auto;
+        padding: 0 !important;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    .dashboard-container {
+        margin-top: -20px;
+    }
+
+    /*LEFT-SIDE*/
+
+    .leftSide {
+        position: relative;
+        flex: 1.7;
+        background-color: #fff;
+        overflow-x: none !important;
+        height: auto;
+    }
+
+    .leftSide-inner-wrapper {
+        position: relative;
+    }
+
+    .first-nav-item {
+        margin-top: 20px !important;
+    }
+
+    .leftSide img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .leftSide .img-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        display: flex;
+        gap: 11px;
+    }
+
+    .leftSide .img-container p {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .dashboard-icon-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        max-width: 225px;
+        height: 50px;
+        gap: 10px;
+        margin-top: 20px;
+        margin-left: 20px;
+        border-radius: 15px;
+        padding-left: 20px;
+    }
+
+    .dashboard-icon-container img {
+        width: 23px;
+        height: 23px;
+    }
+
+    .dashboard-icon-container p {
+        font-size: 20px;
+        padding-top: 20px;
+    }
+
+    .dashboard-icon-container.active,
+    .dashboard-icon-course.active {
+        background-color: rgba(198, 205, 243, 0.537) !important;
+        color: #000 !important;
+        border-radius: 15px;
+    }
+
+
+    .iss-logo-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+        margin-left: 20px;
+    }
+
+    .iss-logo-container p {
+        font-size: 15px !important;
+        padding-top: 20px;
+    }
+
+    .dashboard-icon-course {
+        display: flex;
+        align-items: center;
+        max-width: 225px;
+        height: 50px;
+        gap: 10px;
+        margin-top: 2px;
+        margin-left: 20px;
+        padding-left: 20px;
+    }
+
+    .dashboard-icon-course:hover {
+        background-color: rgba(198, 205, 243, 0.537);
+        border-radius: 15px;
+        max-width: 225px;
+    }
+
+    .dashboard-icon-course img {
+        width: 23px;
+        height: 23px;
+    }
+
+    .dashboard-icon-course p {
+        font-size: 18px;
+        padding-top: 20px;
+    }
+
+    .membership-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        max-width: 220px;
+        height: 200px;
+        background-color: #5028a3;
+        margin-left: 40px;
+        margin-top: 40px;
+        margin-bottom: 50px;
+        border-radius: 15px;
+    }
+
+    .settings-container {
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+        padding-bottom: 20px;
+        background-color: #ffffff;
+        margin-left: 20px;
+        margin-top: 12px;
+        border-radius: 15px;
+        box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    /* Move close icon to the right */
+    #set-close {
+        position: absolute;
+        right: 10px;
+        /* Ensure proper spacing */
+        top: 10px;
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    /* Add hover effect to the settings list */
+    .settings-admin,
+    .settings-dashboard,
+    .settings-account,
+    .settings-support,
+    .settings-sign-out,
+    .settings-hide-banner-info {
+        display: flex;
+        align-items: center;
+        padding: 10px 25px;
+        gap: 10px;
+        transition: background-color 0.3s ease-in-out;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #000;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .settings-admin:hover,
+    .settings-dashboard:hover,
+    .settings-account:hover,
+    .settings-support:hover,
+    .settings-sign-out:hover {
+        background-color: rgba(198, 205, 243, 0.537);
+    }
+
+    .settings-admin a,
+    .settings-dashboard a,
+    .settings-account a,
+    .settings-support a,
+    .settings-sign-out a {
+        text-decoration: none;
+        color: inherit;
+        flex-grow: 1;
+    }
+
+    .settings-admin img,
+    .settings-dashboard img,
+    .settings-account img,
+    .settings-support img,
+    .settings-sign-out img {
+        width: 20px;
+        height: 20px;
+    }
+
+
+    .membership-container p {
+        text-align: center;
+        font-size: 20px;
+        color: #fff;
+        margin-top: 5px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .membership-container img {
+        width: 130px;
+        height: 30px;
+        margin-top: -20px;
+    }
+
+    .membership-container a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        background-color: #fff;
+        color: #020955;
+        width: 150px;
+        height: 40px;
+        border-radius: 100px;
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        border: none
+    }
+
+    #iss-close {
+        display: none;
+    }
+
+
+    /************************************************ LEFT-SIDE END **********************************************/
+    /************************************************ RightSide CSS *********************************************/
+
+    .rightSide {
+        height: auto;
+        flex: 7;
+        background-color: rgba(212, 218, 248, 0.355);
+    }
+
+    .welcome-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .welcome-wrapper img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    #user-profile-img {
+        margin-right: 30px;
+        margin-top: 30px;
+    }
+
+    /* COMMUNITY BANNER DISPLAYS */
+    .iss-id {
+        display: none;
+    }
+
+    .encirc-id {
+        display: none;
+    }
+
+    .furthr-id {
+        display: none;
+    }
+
+    .welcome-user-container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: #fff;
+        height: auto;
+        padding-left: 40px;
+        padding-bottom: 28px;
+        margin-top: 20px;
+        border-radius: 15px;
+        overflow-y: hidden !important;
+    }
+
+    .welcome-img-icon {
+        position: absolute;
+        right: 40;
+        top: 25;
+    }
+
+    .welcome-img-icon img {
+        width: 70px;
+        height: 70px;
+        clip-path: circle(50%);
+    }
+
+    #welcome-open-icon {
+        display: none;
+    }
+
+    .welcome-user-container p {
+        font-weight: 700;
+        color: #000;
+        font-size: 20px;
+        padding-top: 20px;
+    }
+
+    .welcome-user-container span {
+        padding-bottom: 100px;
+        font-size: 20px;
+        color: #6b6b6b;
+    }
+
+    .first-content-container {
+        display: flex;
+        align-items: center;
+        gap: 20px
+    }
+
+    .banner-inner-leftCol {
+        width: 60%;
+        border-radius: 15px;
+        margin-bottom: 50px;
+    }
+
+    .banner-inner-rightCol {
+        width: 40%;
+        margin-top: 23px;
+    }
+
+    .banner-inner-rightCol p {
+        font-size: 20px;
+        padding-top: 15px;
+    }
+
+    /* Left Banner (Blue Section) */
+
+    .left-banner {
+        background-color: #5028a3;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 20px;
+        padding-left: 30px;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+        flex: 1.6;
+        /* Takes more space */
+        min-height: 200px;
+    }
+
+    /* Text Content */
+
+    .banner-content {
+        max-width: 60%;
+    }
+
+    .banner-content p {
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    /* Button */
+
+    .enroll-btn {
+        display: inline-block;
+        background-color: white;
+        color: #5028a3;
+        padding: 10px 15px;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 100px;
+        transition: 0.3s ease;
+    }
+
+    .enroll-btn:hover {
+        background-color: #06c168;
+        color: #fff;
+    }
+
+    /* Image Section */
+
+    .banner-image {
+        position: absolute;
+        bottom: -5px;
+        /* Moves the image slightly out of the box */
+        right: 0;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-end;
+        width: 200px;
+        height: auto;
+    }
+
+    .banner-image img {
+        width: 200px;
+        height: 180px;
+        transform: translateY(10px);
+        transform: translateX(-30px);
+    }
+
+    /* Right Banner (Red Section) */
+
+    .right-banner {
+        flex: 1;
+    }
+
+    .right-banner p {
+        margin-top: 0;
+        font-size: 20px;
+    }
+
+    .event-wrapper {
+        display: flex;
+        align-items: center;
+        max-width: 1200px;
+        height: auto;
+        background-color: #fff;
+        border-radius: 15px;
+    }
+
+    .event-text {
+        flex: 2;
+    }
+
+    .event-person-img {
+        flex: 1;
+    }
+
+    .event-text h5 {
+        padding-left: 15px;
+        padding-top: 25px;
+        color: #ff6938;
+    }
+
+    .event-text p {
+        padding-left: 15px;
+        color: #000;
+        font-weight: 700;
+        margin-top: -17px;
+    }
+
+    .event-details {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: -10px;
+        font-size: 13px;
+        font-weight: bold;
+        color: #000;
+        padding-left: 15px;
+    }
+
+    .event-details img {
+        width: 13px;
+        height: 13px;
+    }
+
+    .event-text a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        background-color: #06C168;
+        color: #fff;
+        width: 140px;
+        height: 35px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 10px;
+        margin-left: 15px;
+        margin-bottom: 30px;
+        cursor: pointer;
+        border: none
+    }
+
+    .event-person-img img {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        clip-path: circle(50%);
+        width: 120px;
+        height: 120px;
+    }
+
+    /* My Courses Section */
+
+    .my-courses {
+        margin-top: 20px;
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    .my-courses p {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    /* Courses Grid */
+
+    .courses-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    /* Course Card */
+
+    .course-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        padding: 15px;
+        width: 100% !important;
+    }
+
+    .course-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .course-card img {
+        width: 100%;
+        height: 140px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .course-card h3 {
+        font-size: 15px;
+        margin: 10px 0;
+    }
+
+    /* Progress Bar */
+
+    .progress-container {
+        background: #e0e0e0;
+        height: 8px;
+        border-radius: 50px;
+        margin: 10px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0;
+        background: #06C168;
+        border-radius: 50px;
+        transition: width 1s ease-in-out;
+    }
+
+    /* Continue Learning Button */
+
+    .continue-btn {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background-color: #06C168 !important;
+        color: white !important;
+        text-decoration: none !important;
+        border-radius: 100px !important;
+        width: 60%;
+        max-width: 400px;
+        height: 40px;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+
+    .continue-btn:hover {
+        background-color: #218838;
+    }
+
+    .leaderborad-todaytask-wrapper {
+        font-size: 20px;
+        margin-top: 15px;
+        margin-bottom: 30px;
+    }
+
+    .todaytask-wrapper {
+        flex: 1;
+        margin-top: -50px;
+    }
+
+    .todaytask-row-1 {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+    }
+
+    .todaytask-row-2,
+    .todaytask-row-3 {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        margin-top: -20px;
+        font-size: 14px;
+    }
+
+    .todaytask-child-wrapper {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+        border-radius: 15px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        height: auto;
+        border: 2px solid #06C168;
+        background-color: #fff;
+    }
+
+    .todaytask-inner-child-wrapper {
+        display: flex;
+        align-items: center;
+        width: 80%;
+        padding-left: 15px;
+        font-size: 17px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    .todaytask-inner-child-wrapper p {
+        padding-top: 17px;
+        font-size: 16px;
+    }
+
+    .todaytask-inner-child-wrapper img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .todaytask-icon-wrapper {
+        width: 10%;
+        font-size: 15px;
+    }
+
+    .todaytask-icon-wrapper img {
+        width: 50px;
+        height: 60px;
+        padding-top: 10px;
+    }
+
+    .comment-child-wrapper {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin-top: 20px;
+        border-radius: 15px;
+        height: auto;
+        background-color: #fff;
+    }
+
+    .comment-inner-child-wrapper {
+        display: flex;
+        align-items: center;
+        width: 80%;
+        padding-top: 10px;
+        padding-bottom: 10;
+        padding-left: 15px;
+        font-size: 18px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    .comment-inner-child-wrapper img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .comment-icon-wrapper {
+        width: 20%;
+    }
+
+    .comment-icon-wrapper img {
+        width: 50px;
+        height: 50px;
+    }
+
+    /* ISS Connect Community Section */
+
+    .iss-connect-community {
+        width: 100%;
+        max-width: 500px !important;
+        background: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 20px;
+        margin-bottom: 40px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .iss-connect-community:hover {
+        transform: scale(1.01);
+        cursor: pointer;
+    }
+
+    .iss-connect-community img {
+        width: 100%;
+    }
+
+    .iss-comm-text {
+        margin-top: 20px;
+        font-size: 20px;
+    }
+
+    .iss-connect-card {
+        margin-top: -14px;
+        width: 100%;
+        height: 140px;
+        box-shadow: -1px 0px 8px 4px rgba(81, 81, 81, 0.1);
+    }
+
+    .iss-connect-card-textImg {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+    }
+
+    .iss-connect-card-textImg p {
+        font-size: 17px;
+    }
+
+    .iss-connect-card-textImg img {
+        width: 135px;
+        height: 40px;
+    }
+
+    .community-subtitl-container {
+        margin-top: -15px;
+        margin-left: 20px;
+        color: #525252;
+    }
+
+    .leftSide,
+    .rightSide {
+        padding-top: 10px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .modal {
+        display: none;
+        /* Hidden by default */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        overflow: auto;
+    }
+
+    .modal-content {
+        background-color: #f9f9f9;
+        margin: 10% auto;
+        padding: 40px;
+        width: 70%;
+        border-radius: 12px;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .modal-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .modal-lock-icon {
+        display: block;
+        margin: 0 auto 60px;
+        width: 70px;
+        height: 70px;
+    }
+
+    .modal-content h2 {
+        font-size: 35px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .modal-features {
+        text-align: center;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #555;
+    }
+
+    .modal-features li {
+        margin-bottom: 10px;
+        color: #000;
+        list-style-type: none;
+    }
+
+    .modal-enroll-button {
+        background-color: #06c168;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 100px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 20px;
+    }
+
+    .modal-enroll-button a {
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .modal-enroll-button:hover {
+        background-color: #218838;
+    }
+
+    .modal-footer {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #000;
+        padding: 10px 0;
+        color: #fff;
+        font-size: 14px;
+        border-radius: 0 0 12px 12px;
+        margin-top: 20px;
+    }
+
+    .close {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        float: right;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+        border: 1px solid #000;
+        background-color: #000;
+        border-radius: 100px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .close:hover {
+        color: #fff;
+        background-color: #06c168;
+        border: 1px solid #06c168;
+    }
+
+    /**Locked icons*/
+
+    .locked {
+        position: relative;
+        background-color: #d1d0d0;
+        opacity: 0.5;
+        border-radius: 15px;
+        cursor: not-allowed;
+        pointer-events: none;
+        max-width: 220px;
+        margin-left: 20px
+    }
+
+    .locked a {
+        margin-left: -2px;
+    }
+
+    .lock-icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 40px;
+        height: 40px;
+        transform: translate(220%, -50%);
+        font-size: 30px;
+        color: #333;
+        background: #93a39b !important;
+        border-radius: 50%;
+        padding: 5px;
+        pointer-events: auto !important;
+        cursor: pointer;
+    }
+
+    .lock-icon img {
+        width: 40px;
+        height: 40px;
+    }
+
+    #userName {
+        color: #000;
+    }
+
+    .no-data-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .iss-logo-link {
+        text-decoration: none;
+        color: inherit;
+        display: inline-block;
+    }
+
+
+    /*Leaderboard CSS*/
+    .leaderboard-container {
+        width: 100%;
+        max-width: unset;
+        max-height: 700px;
+        padding: 0 20px;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+        margin-left: -20px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #ccc transparent;
+    }
+
+    .leaderboard-container::after {
+        content: "";
+        position: sticky;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 30px;
+        background: linear-gradient(to top, white, transparent);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .leaderboard-container::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .leaderboard-container::-webkit-scrollbar-thumb {
+        background-color: #bcbcbc;
+        border-radius: 8px;
+    }
+
+    .leaderboard-container::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+
+    /* .leaderboard_search {
+        width: 100%;
+        max-width: 640px;
+        padding: 10px 14px;
+        margin-bottom: 17px;
+        border: 1px solid #ccc;
+        border-radius: 50px !important;
+        font-size: 16px;
+        box-sizing: border-box;
+    } */
+
+    .leaderboard-card {
+        width: 100%;
+        max-width: 1200px;
+        background-color: #fff;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease;
+    }
+
+    .leaderboard-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .top-three {
+        background: linear-gradient(90deg, #b39ddb, #7e57c2);
+        color: #fff;
+    }
+
+
+    .rest {
+        background-color: #f9f9f9;
+        color: #333;
+    }
+
+    .leaderboard-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .medal {
+        font-size: 18px;
+        width: 32px;
+        text-align: center;
+    }
+
+    .player-img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #ddd;
+    }
+
+    .player-name {
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    .stars {
+        font-size: 14px;
+        color: #ffb400;
+        letter-spacing: 1px;
+    }
+
+    .score {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .player-info-card {
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin-top: -60px;
+        font-family: 'Inter', sans-serif;
+        display: none;
+    }
+
+    .player-profile-enhanced {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        border-radius: 20px;
+        background: linear-gradient(to right, #f5f7fa, #e4ecf7);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        gap: 20px;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .player-img-box img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #5028a3;
+    }
+
+    .player-details-box h3 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        color: #333;
+    }
+
+    .player-stat-line {
+        display: flex;
+        align-items: center;
+        margin-top: 6px;
+        font-size: 16px;
+    }
+
+    .player-stat-line .label {
+        font-weight: 600;
+        color: #555;
+        margin-right: 10px;
+    }
+
+    .player-stat-line .value {
+        font-weight: bold;
+        color: #06c168;
+    }
+
+    .enroll-btns {
+        width: 100%;
+        max-width: 350px;
+        color: #fff;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .leaderboard-teams-container {
+        margin-top: -30px;
+    }
+
+    .progress-winner-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    h1 {
+        margin-bottom: 1.5rem;
+        font-size: 1.7rem;
+        color: #333;
+    }
+
+    .progress-banner {
+        width: 100%;
+        max-width: 530px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-bottom: 20px;
+        display: none;
+    }
+
+    .progress-text {
+        font-size: 1rem;
+        font-weight: bold;
+        padding: 1rem;
+        color: #333;
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background: #eee;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #06c168, #0cae5b);
+        animation: loadLoop 2s linear infinite;
+    }
+
+    @keyframes loadLoop {
+        0% {
+            width: 0%;
+        }
+
+        50% {
+            width: 100%;
+        }
+
+        100% {
+            width: 0%;
+        }
+    }
+
+    #winner-banner {
+        width: 100%;
+        display: none;
+        background: linear-gradient(90deg, #a7e5b6, #06c168);
+        color: #000;
+        padding: 1rem;
+        border-radius: 12px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        max-width: 530px;
+        margin-bottom: 20px;
+        display: none;
+    }
+
+    .teams {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .team {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        width: 530px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+    .team:hover {
+        transform: translateY(-6px);
+    }
+
+    .team-header-a,
+    .team-header-b {
+        padding: 1.2rem;
+        color: #fff;
+        font-size: 1.4rem;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .team-A .team-header-a {
+        background: linear-gradient(90deg, #36d1dc, #5b86e5);
+    }
+
+    .team-B .team-header-b {
+        background: linear-gradient(90deg, #f7971e, #ffd200);
+    }
+
+    .team-body-a {
+        padding: 1.2rem;
+    }
+
+    .team-A,
+    .team-B {
+        display: none;
+    }
+
+    .team-body-b {
+        padding: 1.2rem;
+    }
+
+    .team-body-a,
+    .team-body-b {
+        max-height: 360px;
+        overflow-y: auto;
+        padding-right: 10px;
+        scrollbar-width: thin;
+        /* Firefox */
+        scrollbar-color: #ccc transparent;
+    }
+
+    /* Chrome, Edge, Safari */
+    .team-body-a::-webkit-scrollbar,
+    .team-body-b::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .team-body-a::-webkit-scrollbar-thumb,
+    .team-body-b::-webkit-scrollbar-thumb {
+        background-color: #aaa;
+        border-radius: 4px;
+    }
+
+    .team-body-a::-webkit-scrollbar-track,
+    .team-body-b::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+
+
+    .player {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding: 0.7rem;
+        background: #fafafa;
+        border-radius: 12px;
+    }
+
+    .avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1rem;
+        border: 2px solid #ccc;
+    }
+
+    .player-info {
+        flex-grow: 1;
+    }
+
+    .player-info h4 {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .player-info p {
+        margin: 0.2rem 0 0;
+        font-size: 0.85rem;
+        color: #666;
+    }
+
+    .score_ {
+        font-weight: bold;
+        color: #222;
+    }
+
+    .top-badge {
+        background: gold;
+        color: #000;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+        margin-left: 6px;
+    }
+
+    .team-spacer {
+        height: 100%;
+        min-height: 70px;
+    }
+
+    .single-player-container {
+       margin-top: -30px;
+    }
+
+    .single-player-container p {
+        font-size: 20px;
+    }
+
+    .single-inner-player-container {
+        display: grid !important;
+        grid-template-columns: 1fr 420px;
+        gap: 10px;
+        align-items: start;
+        background-color: transparent; 
+        margin-top: 20px;
+    }
+
+
+    .player-container {
+        width: 100%;
+        max-width: 600px;
+        background-color: #06c168;
+        margin-top: -130px;
+    }
+
+    .footer {
+        display: none !important;
+    }
+
+    .my-footer {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        min-height: 100px;
+        background-color: #00292d;
+        color: #fff;
+        padding-top: 30px;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-bottom: 20px;
+    }
+
+    .links ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+    }
+
+    .links ul li a {
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .links p {
+        padding-top: 20px;
+        padding-left: 30px;
+    }
+
+    .social-media {
+        display: flex;
+        gap: 12px;
+    }
+
+    .social-media img {
+        width: 30px;
+        height: 30px;
+    }
+
+
+    /********************************************* Mobile CSS *************************************/
+
+    @media (max-width: 768px) {
+        .iss-connect-card {
+            width: 100%;
+            height: auto;
+            padding-bottom: 10px;
+            padding-right: 5px;
+        }
+
+        main.custom,
+        .rich-text__container,
+        .section__content,
+        .dashboard-container {
+            display: flex;
+            width: 100vw !important;
+            max-width: none !important;
+            margin: 0 auto;
+            padding: 0 !important;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dashboard-container {
+            margin-top: -40px !important;
+            margin-left: 16px !important;
+        }
+
+        .dashboard-container {
+            position: relative;
+            flex-direction: column;
+            height: 100vh;
+            width: 100% !important;
+            max-width: 100vw;
+            margin: 0 auto;
+            padding: 0 !important;
+            overflow-x: hidden;
+        }
+
+        .leftSide {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 80%;
+            height: 100vh;
+            background-color: #fff;
+            z-index: 1000;
+            padding-right: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .left-banner {
+            background-color: #5028a3;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-left: 30px;
+            padding-bottom: 20px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            flex: 1.6;
+            min-height: 280px;
+        }
+        
+        .side-mobile-spacer {
+            height: 100%;
+            min-height: 180px;
+        }
+
+        .leftSide.open {
+            display: block;
+        }
+
+        .welcome-user-container {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            background-color: #fff !important;
+            padding-top: 60px;
+            padding-bottom: 20px;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            position: relative !important;
+            margin-top: 30px;
+        }
+
+        .membership-container {
+            max-width: 300px;
+            overflow: hidden !important;
+        }
+
+        .welcome-text-container p {
+            font-size: 18px;
+        }
+
+        .welcome-text-container span {
+            font-size: 18px;
+        }
+
+        .welcome-img-icon {
+            position: absolute;
+            top: 15;
+            left: 70;
+            z-index: 1000px;
+        }
+
+        .welcome-img-icon img {
+            width: 50px !important;
+            height: 50px !important;
+            clip-path: circle(50%) !important;
+            margin-left: -30px !important;
+        }
+
+        #welcome-open-icon {
+            position: absolute;
+            right: 15px;
+            /* Reduce right margin to prevent overlap */
+            top: 15px;
+            /* Slightly adjust top margin for better alignment */
+            z-index: 1000;
+            /* Ensure it's above other elements */
+            display: block;
+        }
+
+        #welcome-open-icon img {
+            width: 28px;
+            /* Slightly smaller for mobile optimization */
+            height: 28px;
+        }
+
+        #iss-close {
+            display: block;
+        }
+
+        #iss-close img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .iss-logo-container {
+            max-width: 200px !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .iss-logo-container img {
+            width: 70px;
+            height: 70px;
+        }
+
+        .iss-logo-container p {
+            font-size: 16px !important;
+        }
+
+        .banner-inner-rightCol {
+            width: 100%;
+            margin-top: -90px !important;
+        }
+
+        /* Force alignment for navigation items */
+        .dashboard-icon-course {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            height: 50px !important;
+            gap: 10px !important;
+            padding-left: 20px !important;
+            font-family: 'Inter', sans-serif !important;
+            /* Ensure Thinkific font doesn't override */
+        }
+
+        /* Target text inside the navigation */
+        .dashboard-icon-course p {
+            font-size: 18px !important;
+            line-height: normal !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: left !important;
+            font-weight: 500 !important;
+            white-space: nowrap !important;
+        }
+
+        /* Make sure icons are aligned properly */
+        .dashboard-icon-course img {
+            width: 23px !important;
+            height: 23px !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* Override Thinkific's default styles on parent container */
+        #sideNav-container {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+            max-height: calc(100vh - 100px); /* Adjust based on logo/header height */
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        /* Ensure locked items have the same height */
+        .locked {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            height: 50px !important;
+            width: 100% !important;
+            opacity: 0.7 !important;
+        }
+
+        .banner-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .banner-content p {
+            font-size: 16px;
+        }
+
+        .banner-image img {
+            width: 150px;
+            height: 170px;
+        }
+
+        .banner-inner-leftCol {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .my-courses {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .courses-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .course-card {
+            width: 90%;
+            height: auto;
+        }
+
+        /*RightSide CSS*/
+        .rightSide {
+            width: 100% !important;
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+
+        }
+
+        .leaderborad-todaytask-wrapper {
+            flex-direction: column;
+        }
+
+        .leaderboard-wrapper {
+            width: 100%;
+            margin-top: -2px;
+        }
+
+        .event-person-img img {
+            width: 90px;
+            height: 90px;
+        }
+
+        .welcome-text-container {
+            position: relative;
+            display: inline-block;
+            padding-right: 80px;
+            /* Adjust space for image */
+            padding-top: 30px !important;
+            padding-bottom: 20px !important;
+        }
+
+        .welcome-wrapper img {
+            position: absolute;
+            right: 40px;
+            /* Adjust the position to move beside text */
+            top: 5% !important;
+            transform: translateY(-50%);
+            /* Centers image vertically */
+            width: 50px !important;
+            /* Adjust image size */
+            height: 50px !important;
+            border-radius: 50%;
+        }
+
+        #welcome-open-icon {
+            position: absolute;
+            right: 15px;
+            top: 30px !important;
+            z-index: 1000;
+            display: block;
+        }
+
+
+        .leaderboard-container {
+            width: 100vw;
+            max-width: 1200px;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            margin-left: -20px;
+        }
+
+        .leaderboard-card {
+            width: 100%;
+            max-width: 1200px;
+            background-color: #fff;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .first-content-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .player-info-card {
+            margin-top: 40px;
+        }
+
+        .single-player-container {
+            margin-top: 30px;
+        }
+
+        .progress-winner-container {
+            display: flex;
+            flex-direction: column;
+            margin-top: 50px;
+        }
+
+        .progress-winner-container h1 {
+            text-align: start;
+        }
+
+        .my-footer {
+            width: 100%;
+            height: 100%;
+            max-width: 1400px;
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            min-height: 100px;
+            background-color: #00292d;
+            color: #fff;
+            padding-top: 30px;
+            padding-bottom: 20px;
+        }
+
+        .social-media {
+            padding-left: 30px;
+        }
+
+
+    }
+
+    /************************************** Tablet Query*****************************************/
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .player-info-card {
+            margin-top: 50px;
+        }
+
+        .progress-winner-container {
+            display: flex;
+            flex-direction: column;
+            margin-top: 60px;
+        }
+
+        .first-content-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .iss-connect-card {
+            width: 100%;
+            height: auto;
+            padding-bottom: 10px;
+            padding-right: 5px;
+        }
+
+        .team {
+            width: 100% !important;
+        }
+
+        main.custom,
+        .rich-text__container,
+        .section__content,
+        .dashboard-container {
+            display: flex;
+            width: 100vw !important;
+            max-width: none !important;
+            margin: 0 auto;
+            padding: 0 !important;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        .dashboard-container {
+            margin-top: -40px !important;
+            margin-left: 19px !important;
+        }
+
+        .courses-container {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 10px;
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 190px !important;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .dashboard-container {
+            position: relative;
+            flex-direction: column;
+            height: 100vh;
+            width: 100% !important;
+            max-width: 100vw;
+            margin: 0 auto;
+            padding: 0 !important;
+            overflow-x: hidden;
+        }
+
+        .leftSide {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: #fff;
+            z-index: 1000;
+            padding-right: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .leftSide.open {
+            display: block;
+        }
+
+        .welcome-user-container {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            background-color: #fff !important;
+            padding-top: 10px;
+            padding-bottom: 20px;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            position: relative !important;
+            margin-top: 30px;
+        }
+
+        .welcome-text-container {
+            position: relative;
+            display: inline-block;
+            padding-right: 80px;
+            /* Adjust space for image */
+            padding-top: 40px !important;
+            padding-bottom: 20px !important;
+        }
+
+        .welcome-wrapper img {
+            position: absolute;
+            right: 40px;
+            /* Adjust the position to move beside text */
+            top: 10% !important;
+            transform: translateY(-50%);
+            /* Centers image vertically */
+            width: 50px !important;
+            /* Adjust image size */
+            height: 50px !important;
+            border-radius: 50%;
+        }
+
+        .membership-container {
+            max-width: 300px;
+            overflow: hidden !important;
+        }
+
+        .welcome-text-container p {
+            font-size: 18px;
+        }
+
+        .welcome-text-container span {
+            font-size: 18px;
+            padding-right: 50px !important;
+        }
+
+        .welcome-img-icon {
+            position: absolute;
+            top: 15;
+            left: 70;
+            z-index: 1000px;
+        }
+
+        .welcome-img-icon img {
+            width: 50px !important;
+            height: 50px !important;
+            clip-path: circle(50%) !important;
+            margin-left: -30px !important;
+        }
+
+        #welcome-open-icon {
+            position: absolute;
+            right: 15px;
+            top: 30px !important;
+            z-index: 1000;
+            display: block;
+        }
+
+        #welcome-open-icon img {
+            width: 28px;
+            /* Slightly smaller for mobile optimization */
+            height: 28px;
+        }
+
+        #iss-close {
+            display: block;
+        }
+
+        #iss-close img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .iss-logo-container {
+            max-width: 200px !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .iss-logo-container img {
+            width: 70px;
+            height: 70px;
+        }
+
+        .iss-logo-container p {
+            font-size: 17px !important;
+        }
+
+        .banner-inner-rightCol {
+            width: 100%;
+            margin-top: -90px !important;
+        }
+
+        /* Force alignment for navigation items */
+        .dashboard-icon-course {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            height: 50px !important;
+            gap: 10px !important;
+            padding-left: 20px !important;
+            font-family: 'Inter', sans-serif !important;
+            /* Ensure Thinkific font doesn't override */
+        }
+
+        /* Target text inside the navigation */
+        .dashboard-icon-course p {
+            font-size: 18px !important;
+            line-height: normal !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: left !important;
+            font-weight: 500 !important;
+            white-space: nowrap !important;
+        }
+
+        /* Make sure icons are aligned properly */
+        .dashboard-icon-course img {
+            width: 23px !important;
+            height: 23px !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* Override Thinkific's default styles on parent container */
+        #sideNav-container {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+        }
+
+        /* Ensure locked items have the same height */
+        .locked {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            height: 50px !important;
+            width: 100% !important;
+            opacity: 0.7 !important;
+        }
+
+        .banner-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .banner-content p {
+            font-size: 16px;
+        }
+
+        .banner-image img {
+            width: 150px;
+            height: 170px;
+        }
+
+        .event-person-img {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            margin-right: 20px;
+        }
+
+        .event-person-img img {
+            width: 200px;
+            height: 200px;
+        }
+
+        .settings-container {
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            padding-bottom: 20px;
+            background-color: #ffffff;
+            margin-left: 20px;
+            margin-top: 12px;
+            margin-bottom: 130px;
+            border-radius: 15px;
+            box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .banner-inner-leftCol {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .my-courses {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .courses-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .course-card {
+            width: 90%;
+            height: auto;
+        }
+
+        /*RightSide CSS*/
+        .rightSide {
+            width: 100% !important;
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+
+        }
+
+        .leaderborad-todaytask-wrapper {
+            flex-direction: column;
+        }
+
+        .leaderboard-wrapper {
+            width: 100%;
+            margin-top: -2px;
+        }
+
+        .leaderboard-hor-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .leaderboard-hor-wrapper-child-1,
+        .leaderboard-hor-wrapper-child-2,
+        .leaderboard-hor-wrapper-child-3 {
+            display: flex;
+            flex-direction: column;
+            /* Stack image and text */
+            align-items: center;
+            justify-content: flex-end;
+            max-width: 95px;
+            min-height: auto;
+            /* Adjust height to prevent text overlap */
+            background-color: transparent;
+            position: relative;
+            margin-top: 20px;
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        .leaderboard-hor-wrapper-child-1 {
+            background-color: #06c168;
+            border-radius: 100%;
+        }
+
+        .leaderboard-hor-wrapper-child-2 {
+            background-color: #d9d9d9;
+            border-radius: 100%;
+        }
+
+        .leaderboard-hor-wrapper-child-3 {
+            background-color: #d0c30c;
+            border-radius: 100%;
+        }
+
+        .leaderboard-hor-wrapper-child-1 img,
+        .leaderboard-hor-wrapper-child-2 img,
+        .leaderboard-hor-wrapper-child-3 img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .leaderboard-position {
+            position: absolute;
+            bottom: -32px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            color: black;
+        }
+
+        .vertical-leaderboard-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .vertical-leaderboard-content p {
+            font-size: 15px;
+        }
+
+        .vertical-leaderboard-content img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .order-position-wrapper {
+            margin: 20px;
+            margin-top: 50px;
+            padding-bottom: 30px;
+        }
+
+
+        .todaytask-wrapper {
+            margin-top: -25px;
+            margin-bottom: 100px !important;
+            width: 100%;
+        }
+
+        .event-person-img img {
+            width: 90px;
+            height: 90px;
+        }
+
+        .comment-child-wrapper {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 15px;
+            height: 100px;
+            background-color: #fff;
+        }
+
+        .comment-inner-child-wrapper p {
+            padding-top: 10px;
+        }
+
+        .leaderboard-container {
+            width: 98vw;
+            max-width: 1200px;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            margin-left: -20px;
+        }
+    }
+</style>
+
+<div id="loading-spinner">
+    <div class="spinner"><img
+            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2024/12/15201453/ISS_Logo_png.png"
+            alt="ISS Logo" class="spinner-logo fr-fil fr-dib fr-draggable"></div>
+</div>
+
+<!-- Dashboard Container -->
+<div class="dashboard-container">
+    <!--LeftSide Column-->
+    <div class="leftSide">
+        <div class="leftSide-inner-wrapper">
+            <div class="img-container">
+                <a href="https://courses.instituteofsustainabilitystudies.com/pages/student-homepage"
+                    class="iss-logo-link">
+                    <div class="iss-logo-container">
+                        <img src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2024/12/15201453/ISS_Logo_png.png"
+                            alt="iss-logo" class="fr-fil fr-dib fr-draggable">
+                        <p>
+                            Institute of<br>Sustainability Studies
+                        </p>
+                    </div>
+                </a>
+
+                <div id="iss-close"><img
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/24202902/close-icon-green.png"
+                        alt="iss-logo" class="fr-fic fr-dii fr-draggable"></div>
+            </div>
+            <a href="https://courses.instituteofsustainabilitystudies.com/pages/student-homepage"
+                style="text-decoration: none; color: #000;">
+                <div class="dashboard-icon-container"><img
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/21184913/dashboard-icon.png"
+                        alt="iss-logo" class="fr-fil fr-dib fr-draggable">
+
+                    <p>Dashboard</p>
+                </div>
+            </a>
+            <div id="sideNav-container">
+                <div class="locked" id="my-course">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/pages/enrolled-courses"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/21185606/My-courses-icon.png"
+                            alt="course-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>My Courses</p><span class="lock-icon"><img
+                                src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/06091008/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div>
+                <div class="locked" id="certificate">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/pages/student-certificate" 
+                        rel="noopener noreferrer" style="text-decoration: none; color: #000;"
+                        class="dashboard-icon-course"><img
+                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/05160930/certificate.png"
+                            alt="course-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>My Certificates</p><span class="lock-icon"><img
+                                src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/06091008/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div>
+                <div class="locked" id="short">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/pages/short-courses"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/05161826/short.png"
+                            alt="shorts-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>Essentials</p><span class="lock-icon"><img
+                                src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/06091008/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div>
+                <div class="locked" id="community">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/communities/Q29tbXVuaXR5LTMxMDQz/"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/21190235/my-community-icon.png"
+                            alt="community-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>My Community</p><span class="lock-icon"><img
+                                src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/06091008/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div>
+                <div class="locked" id="event">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/pages/live-events"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/05161451/live_.png"
+                            alt="community-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>Exclusive Events</p><span class="lock-icon"><img
+                                src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/06091008/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div>
+                <!-- <div class="locked" id="leaderboard">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/pages/leaderboard"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/21191917/shorts-icon.png"
+                            alt="shorts-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>Leaderboard</p><span class="lock-icon"><img
+                                src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/06091008/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div> -->
+                <div id="discover">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/pages/discover"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/21211959/discover-icon.png"
+                            alt="discover-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>Discover</p>
+                    </a>
+                </div>
+                <div id="faq">
+                    <a href="https://instituteofsustainabilitystudies-faq.netlify.app/"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course" target="_blank"><img
+                            src="https://instituteofsustainabilitystudies.com/wp-content/uploads/2025/04/faq.png"
+                            alt="discover-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>FAQs</p>
+                    </a>
+                </div>
+                <div id="settings">
+                    <a href="#" style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/01173916/settings-icon.png"
+                            alt="settings-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>Settings</p>
+                    </a>
+                </div>
+            </div>
+            <div class="settings-container" id="settingsContainer"><img
+                    src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/24202902/close-icon-green.png"
+                    id="set-close" alt="iss-logo" class="fr-fil fr-dib fr-draggable">
+                <div class="settings-admin"><img
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/02152406/admin.png"
+                        alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+                        href="https://courses.instituteofsustainabilitystudies.com/manage">Admin</a>
+                </div>
+                <div class="settings-dashboard"><img
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/02152554/dashboard.png"
+                        alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+                        href="https://courses.instituteofsustainabilitystudies.com/pages/student-homepage">My
+                        Dashboard</a></div>
+                <div class="settings-account"><img
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/02152956/account.png"
+                        alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+                        href="https://courses.instituteofsustainabilitystudies.com/pages/user-account">My
+                        Account</a></div>
+                <!-- <div class="settings-support"><img
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/02153335/support.png"
+                        alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+                        href="learning@instituteofsustainabilitystudies.com">Support</a>
+                </div> -->
+                <div class="settings-sign-out"><img
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/02153531/sign-out.gif"
+                        alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+                        href="https://courses.instituteofsustainabilitystudies.com/users/sign_out">Sign Out</a>
+                </div>
+            </div>
+            <div class="membership-container">
+
+                <p>Extend Your
+                    <br>Membership Access
+                </p><img
+                    src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/24115302/star-icon-white.png"
+                    alt="star-logo" class="fr-fil fr-dib fr-draggable"> <a href="https://instituteofsustainabilitystudies.com/complete-your-memebership-sign-up/" target="_blank">Get Access</a>
+            </div>
+            <div class="side-mobile-spacer"></div>
+        </div>
+    </div>
+
+    <!--Parent RightSide Column-->
+    <section class="rightSide">
+        <div id="sec-inner-rightSide">
+            <div class="welcome-user-container">
+                <div class="welcome-wrapper">
+                    <div class="welcome-text-container"></div>
+                    <img id="user-profile-img"
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/default-avatar.png"
+                        alt="User profile image" class="fr-fil fr-dib fr-draggable">
+                </div>
+                <div id="welcome-open-icon"><img id="open"
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/26142544/icons8-hamburger-menu-150.png"
+                        alt="open-menu" class="fr-fil fr-dib fr-draggable"></div>
+            </div>
+            <!-- Major Right Wrapper -->
+            <title>Dashboard Banner</title>
+            <div class="banner-container">
+                <section class="first-content-container">
+                    <div class="banner-inner-leftCol">
+                        <div class="left-banner">
+                            <div class="banner-content">
+
+                                <p>Learn, engage, and earn top rewards through lessons, events, and community</p>
+                                <span>🎯 Earn points from lessons, events, and activity</span><br>
+                                <span>🤝 Stay active in the ISS community</span><br>
+                                <span>🏆 Top performers earn prizes and recognition</span>
+                            </div>
+                            <div class="banner-image"><img
+                                    src="https://res.cloudinary.com/dtb2ttksq/image/upload/v1746546588/leaderboard-cup_rov16y.png"
+                                    alt="Man holding laptop" class="fr-fil fr-dib fr-draggable"></div>
+                        </div>
+                    </div>
+                    <div class="banner-inner-rightCol">
+                        <div class="player-info-card">
+                            <!--Score and Rank of User-->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Display Teams -->
+                <section class="leaderboard-teams-container">
+                    <div class="progress-winner-container">
+                        <h1>🏆 Team Leaderboard</h1>
+                        <!-- Progress Animation Banner HTML -->
+                        <div class="progress-banner" id="progress-banner">
+                            <div class="progress-text">⏳ Every Point Counts — Champion Revealed Soon!...</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Winner Banner (hidden initially) -->
+                        <div id="winner-banner"></div>
+                    </div>
+
+                    <div class="teams">
+
+                        <!-- Team A -->
+                        <div class="team team-A">
+                            <div class="team-header-a"></div>
+                            <div class="team-body-a"><!-- Team A display --></div>
+                        </div>
+
+                        <!-- Team B -->
+                        <div class="team team-B">
+                            <div class="team-header-b"></div>
+                            <div class="team-body-b"><!-- Team B display --></div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Single Players Container-->
+                <section class="single-player-container">
+                    <p>Monthly Leaderboard</p>
+                    <div class="single-inner-player-container">
+                        <div class="leaderboard-container"></div>
+                        <div class="todaytask-wrapper">
+
+                            <p>Today&#39;s Task</p>
+                            <div class="todaytask-child-wrapper">
+                                <div class="todaytask-row-1">
+                                    <div class="todaytask-inner-child-wrapper"><img
+                                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/28161335/icons8-checkmark-144.png"
+                                            alt="book-icon" class="fr-fil fr-dib fr-draggable">
+
+                                        <p>Complete 2 Lessons</p>
+                                    </div>
+                                    <div class="todaytask-icon-wrapper">
+                                        2Pts
+                                    </div>
+                                </div>
+
+                                <div class="todaytask-row-2">
+                                    <div class="todaytask-inner-child-wrapper"><img
+                                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/28161335/icons8-checkmark-144.png"
+                                            alt="book-icon" class="fr-fil fr-dib fr-draggable">
+
+                                        <p>Complete 2 Lessons</p>
+                                    </div>
+                                    <div class="todaytask-icon-wrapper">
+                                        2Pts
+                                    </div>
+                                </div>
+
+                                <div class="todaytask-row-3">
+                                    <div class="todaytask-inner-child-wrapper"><img
+                                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/28161335/icons8-checkmark-144.png"
+                                            alt="book-icon" class="fr-fil fr-dib fr-draggable">
+
+                                        <p>Complete 2 Lessons</p>
+                                    </div>
+                                    <div class="todaytask-icon-wrapper">
+                                        2Pts
+                                    </div>
+                                </div>
+                        </div>
+                     </div>
+                    </div>
+                </section>
+
+                <div class="team-spacer"></div>
+            </div>
+        </div>
+</div>
+` </section>
+
+<div class="my-footer">
+    <div class="links">
+        <ul>
+            <li><a href="https://courses.instituteofsustainabilitystudies.com/pages/student-homepage">Home</a></li>
+            <li><a href="https://courses.instituteofsustainabilitystudies.com/pages/discover">Discover</a></li>
+        </ul>
+        <p>© Copyright Institute of Sustainability Studies 2025</p>
+    </div>
+    <div class="social-media">
+        <a href="https://www.facebook.com/instituteofsustainabilitystudies/" target="_blank">
+            <img src="https://res.cloudinary.com/dtb2ttksq/image/upload/v1750515966/facebook_xelc6d.png" alt="fb" />
+        </a>
+        <a href="https://www.linkedin.com/school/institute-of-sustainability-studies/" target="_blank">
+            <img src="https://res.cloudinary.com/dtb2ttksq/image/upload/v1750516326/linkedin_r09fxr.png" alt="linkedln" />
+        </a>
+        <a href="https://www.instagram.com/inst.sustainabilitystudies/" target="_blank">
+            <img src="https://res.cloudinary.com/dtb2ttksq/image/upload/v1750516325/instagram_dro7xc.png" alt="instagram" />
+        </a>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div id="lockedModal" class="modal">
+    <div class="modal-content"><span class="close">&times;</span>
+        <div class="modal-header"><img
+                src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/01/25014228/key-icon.webp"
+                alt="Lock Icon" class="modal-lock-icon fr-fic fr-dib fr-draggable">
+
+            <h2>Unlock exclusive learning features by enrolling in ISS courses:</h2>
+        </div>
+
+        <ul class="modal-features">
+            <li><span style="color: #000; font-size: 1.2em; font-weight: bold;">➣</span> Stay up to date with the latest course content</li>
+            <li><span style="color: #000; font-size: 1.2em; font-weight: bold;">➣</span> Join expert-led live masterclasses and webinars</li>
+            <li><span style="color: #000; font-size: 1.2em; font-weight: bold;">➣</span> Connect with like-minded sustainability professionals through our community channel</li>
+        </ul>
+        <button class="modal-enroll-button">&nbsp;<a
+                href="https://instituteofsustainabilitystudies.com/sustainability-courses/diploma-in-business-sustainability">&nbsp;Enroll
+                Now&nbsp;</a>&nbsp;</button>
+    </div>
+</div>
+<script type="module">
+    let user_id;
+
+    /******************* Adjust Thinkific CSS to Fit Custom Css *****************************/
+    document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+        if (link.href.includes('thinkific.com')) {
+            link.remove();
+        }
+    });
+    /******************* End *****************************/
+
+    // Fuction to set Nav Btns Active
+    document.addEventListener("DOMContentLoaded", () => {
+        const currentPath = window.location.pathname;
+
+        // Define map of path segment to button ID
+        const pathToButtonMap = {
+            "/pages/leaderboard": "leaderboard",
+            "/pages/student-homepage": "dashboard"
+        };
+
+        // Remove active class from all nav buttons
+        document.querySelectorAll(".dashboard-icon-container, .dashboard-icon-course").forEach(el => {
+            el.classList.remove("active");
+        });
+
+        // Find and activate the correct button
+        Object.entries(pathToButtonMap).forEach(([path, id]) => {
+            if (currentPath.includes(path)) {
+                const button = document.querySelector(`#${id} .dashboard-icon-course`) || document.querySelector(`#${id} .dashboard-icon-container`);
+                if (button) {
+                    button.classList.add("active");
+                    button.style.marginTop = "15px";
+                    button.style.marginBottom = "15px"
+                }
+            }
+        });
+    });
+
+
+    /********************************************************************************************/
+
+    /******************* Show and Hide Mobile View LeftSide Nav *****************************/
+    const leftMobileSideNav = document.querySelector(".leftSide");
+    const mobileCloseIcon = document.getElementById("iss-close");
+    const openMobileIcon = document.getElementById("welcome-open-icon");
+
+    const showMobileNav = () => {
+        leftMobileSideNav.classList.add("open");
+    };
+
+    const hideMobileNav = () => {
+        leftMobileSideNav.classList.remove("open");
+    };
+
+    if (openMobileIcon) openMobileIcon.addEventListener("click", showMobileNav);
+    if (mobileCloseIcon) mobileCloseIcon.addEventListener("click", hideMobileNav);
+
+
+    /******************* END Show and Hide Mobile View LeftSide Nav *****************************/
+
+    /********************************************************************************************/
+
+    /******************* Show and Hide Settings Menu Drpdown *****************************/
+    const getSettingsEle = document.getElementById("settings");
+    const getSubSettingsEle = document.querySelector(".settings-container")
+    const getSetCloseIcon = document.getElementById("set-close");
+
+    getSubSettingsEle.style.display = "none";
+
+    getSettingsEle.addEventListener("click", function () {
+        getSubSettingsEle.style.display = "block";
+    })
+
+    getSetCloseIcon.addEventListener("click", function () {
+        getSubSettingsEle.style.display = "none";
+    })
+    /******************* END Show and Hide Settings Menu Drpdown *****************************/
+
+    /********************************************************************************************/
+
+    /******************* Function to fetch User Data - Image *****************************/
+    const API_USER_URL = "https://nexus-sys.netlify.app/.netlify/functions/thinkificUser";
+
+    async function fetchUser(userId) {
+        let userNameValue = "";
+
+        try {
+            const res = await fetch(`${API_USER_URL}?userId=${userId}`);
+            if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+            const user = await res.json();
+
+            if (user && (user.avatar_url || user.last_name)) {
+                document.getElementById("user-profile-img").src = user.avatar_url || "https://res.cloudinary.com/dtb2ttksq/image/upload/v1746312476/Default_pfp_yyttn7.jpg";
+
+                userNameValue += `
+                    <p>Welcome back, <span id="userName">${user.last_name}</span></p><span>Every action you take earns points—keep learning, connecting, and leading to climb the leaderboard.</span>
+                    <span>Level Up Your Learning, Rise Up the Ranks.</span>
+                `
+                document.querySelector(".welcome-text-container").innerHTML = userNameValue;
+
+            } else {
+                console.warn("User has no profile image, using default.");
+                document.getElementById("user-profile-img").src = "https://res.cloudinary.com/dtb2ttksq/image/upload/v1746312476/Default_pfp_yyttn7.jpg"; // Add a fallback image
+            }
+
+
+            /********************************************* Hide Admin and Account Links ************************************************/
+            const getAdminEle = document.querySelector(".settings-admin");
+            const getHideBannerBtn = document.querySelector(".settings-hide-banner-info");
+            const getBannerEle = document.querySelector("#hide-banner-info");
+
+            if (user && (user.email.includes("@instituteofsustainabilitystudies.com"))) {
+                if (getAdminEle) getAdminEle.style.display = "block";
+                if (getHideBannerBtn) getHideBannerBtn.style.display = "block";
+            } else {
+                getAdminEle.style.display = "none";
+                getHideBannerBtn.style.display = "none";
+            }
+
+        } catch (err) {
+            console.error("Error fetching user:", err);
+        }
+    }
+    /******************* END Function to fetch User Data - Image *****************************/
+
+    /********************************************************************************************/
+
+
+    /******************************************** Fetch Student Enrolled Course ************************************************/
+    const API_URL = "https://nexus-sys.netlify.app/.netlify/functions";
+
+    async function getCourseDetails(courseId) {
+        try {
+            const response = await fetch(`${API_URL}/getCourse?course_id=${courseId}`);
+            const courseData = await response.json();
+            return courseData || "";
+        }
+        catch (error) {
+            console.error(`Error fetching course details for ID: ${courseId}`, error);
+            return "";
+        }
+    }
+
+    function updateProgressBars() {
+        document.querySelectorAll(".progress-bar").forEach(bar => {
+            let progress = bar.getAttribute("data-progress");
+            if (progress) {
+                bar.style.width = progress + "%";
+            }
+        });
+    }
+
+    /********************************************************************************************/
+
+    /******************************************** Function to Grant Access to Features (LeftSide) ************************************************/
+    // Modal logic
+    const modal = document.querySelector(".lock-icon");
+    const closeModal = document.querySelector(".close");
+
+    document.querySelectorAll(".lock-icon").forEach((icon) => {
+        icon.addEventListener("click", (event) => {
+            event.stopPropagation();
+            event.preventDefault();
+
+            const modal = document.getElementById("lockedModal");
+            modal.style.display = "block";
+        });
+    });
+
+    // Close the modal when clicking the close button
+    document.querySelector(".close").addEventListener("click", () => {
+        document.getElementById("lockedModal").style.display = "none";
+    });
+
+    const freeCourse = "Certificate in Business Sustainability - Free Course";
+
+
+    // Function to wait for userId from Mixpanel or Thinkific Variables
+    function waitForUserId(callback) {
+        const interval = setInterval(() => {
+            if (typeof userId !== 'undefined') {
+                clearInterval(interval); // Stop checking
+                callback(userId); // Execute your callback with the data
+            }
+        }, 100); // Check every 100ms
+    }
+
+    // Function to check Mixpanel user details (define properly)
+    function waitForMixpanelPerson(callback) {
+        const interval = setInterval(() => {
+            if (typeof mixpanelPerson !== 'undefined') {
+                clearInterval(interval);
+                callback(mixpanelPerson);
+            }
+        }, 100);
+    }
+
+    let userEmail = "";
+
+    const SERVERLESS_FUNCTION_URL = "https://nexus-sys.netlify.app/.netlify/functions/getEnrollments";
+
+    /////////////////////////// Fetches Courses a User is Enrolled in ///////////////////////////////////
+    async function fetchEnrollments(userId) {
+        try {
+            const response = await fetch(`${SERVERLESS_FUNCTION_URL}?userId=${userId}`);
+            if (!response.ok) {
+                console.error(`API Error: ${response.status}`);
+                return [];
+            }
+
+            const data = await response.json();
+
+            // Used in leaderboard function
+            userEmail = data.items[0].user_email;
+
+            /************************* Display the Extend Access Banner 2 Months before Expiry Date ************************/
+            const membershipContainer = document.querySelector(".membership-container");
+
+            const isExpiringSoon = data.items.some(course => {
+                if (!course.expired && course.expired_date && !isNaN(Date.parse(course.expired_date))) {
+                    const expiryDate = new Date(course.expired_date);
+                    const today = new Date();
+                    const twoMonthsFromNow = new Date();
+                    twoMonthsFromNow.setMonth(today.getMonth() + 2);
+
+                    return expiryDate <= twoMonthsFromNow && expiryDate >= today;
+                }
+                return false;
+            });
+
+
+            if (isExpiringSoon) {
+                membershipContainer.style.display = "flex";
+            } else {
+                membershipContainer.style.display = "none";
+            }
+
+            // Extract the `items` array from the response
+            return Array.isArray(data.items) ? data.items : [];
+        }
+        catch (error) {
+            console.error("Error fetching enrollments:", error);
+            return [];
+        }
+    }
+
+
+    /////////////////////////////////// Fetch Images and Email from Sp-base/////////////////////////////
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const SUPABASE_URL = 'https://nimxewcbajddbaltrwmd.supabase.co'; // 🔁 replace with yours
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pbXhld2NiYWpkZGJhbHRyd21kIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTczMjM4MDc5OCwiZXhwIjoyMDQ3OTU2Nzk4fQ.ez-nMDbdgD0f9xv2uzZoy6kCPVjvE991OE9CTyJOyqg'; // 🔁 replace with yours
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let spEmail;
+    let spAvartar;
+    let competiton_date;
+
+
+
+    // Load profile info on page load
+    async function loadProfileInfo(userId) {
+        try {
+            const { data, error } = await supabase
+                .from('profiles')
+                .select('first_name, last_name, email, phone, avatar_url')
+                .eq('user_id', userId)
+                .maybeSingle();
+
+            if (error) {
+                console.error('Error fetching profile:', error);
+                return;
+            }
+
+            if (data) {
+                spEmail = data.email
+                spAvartar = data.avatar_url
+            }
+        } catch (err) {
+            console.error('Unexpected error loading profile:', err);
+        }
+
+        ///////////////////////////////// Leaderboard API //////////////////////////////////
+        const companyTeamsEmail = ["@instituteofsustainabilitystudies.com", "@gmail.com"]
+        const checkIfTeamAndEmailExist = (players) => {
+            return players.some(player =>
+                player.email === userEmail &&
+                player.team !== null &&
+                (
+                    player.email.includes("@instituteofsustainabilitystudies.com") ||
+                    player.email.includes("@gmail.com")
+                )
+            );
+        };
+
+
+       
+        let allPlayers = []; // Store full list globally for searching
+
+        const getLeaderboard = async () => {
+            const getTeamsContainer = document.querySelector(".leaderboard-teams-container");
+            const getSinglePlayersContainer = document.querySelector(".single-player-container");
+
+            try {
+                const res = await fetch("https://nexus-sys.netlify.app/.netlify/functions/pointagram-points");
+                const data = await res.json();
+                allPlayers = data.leaderboard;
+                competiton_date = data.competition_end_date
+                checkEndDateAndRevealWinner(allPlayers, data.competition_end_date)
+
+                const hasTeam = checkIfTeamAndEmailExist(allPlayers)
+                console.log("CHKING:", hasTeam)
+
+                if(hasTeam === true) {
+                    getTeamsContainer.style.display = "block"
+                    getSinglePlayersContainer.style.display = "none"
+                } else {
+                    getTeamsContainer.style.display = "none"
+                    getSinglePlayersContainer.style.display = "block"
+                }
+                console.log("hasTeam:", hasTeam)
+
+
+                displayTeams(allPlayers, competiton_date)
+                fetchAllSinglePlayers(allPlayers)
+                displayRankScoreProfile(allPlayers)
+            } catch (err) {
+                console.error("Failed to fetch leaderboard:", err);
+            }
+        };
+
+        getLeaderboard();
+
+
+        ///////////////////////////////////////// Displays Profile Score and Rank//////////////////////////////////////////
+        const displayRankScoreProfile = (players) => {
+            const getRankScoreContainer = document.querySelector(".player-info-card");
+            getRankScoreContainer.innerHTML = ""
+
+            // Function to display user Score and Ranks section
+            const matchedPlayer = players.find(player => userEmail === (player.email));
+
+            if (matchedPlayer) {
+                let imageSrc = matchedPlayer.email ? (spAvartar || matchedPlayer.icon) : "";
+
+                const rank_card = `
+                    <div class="player-profile-enhanced">
+                        <div class="player-img-box">
+                            <img src="${imageSrc}" alt="Player Avatar">
+                        </div>
+                        <div class="player-details-box">
+                            <h3>${matchedPlayer.name || "N/A"}</h3>
+                            <div class="player-stat-line">
+                                <span class="label">Score:</span>
+                                <span class="value">${parseFloat(matchedPlayer.score || 0)}</span>
+                            </div>
+                            <div class="player-stat-line">
+                                <span class="label">Rank:</span>
+                                <span class="value">${players.indexOf(matchedPlayer) + 1}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                getRankScoreContainer.style.display = "block";
+                getRankScoreContainer.innerHTML = rank_card;
+            } else {
+                const rank_card = `
+                    <div class="player-profile-enhanced">
+                        <div class="player-img-box">
+                            <img src="https://res.cloudinary.com/dtb2ttksq/image/upload/v1746312476/Default_pfp_yyttn7.jpg" alt="Player Avatar">
+                        </div>
+                        <div class="player-details-box">
+                            <h3>Player Name: N/A</h3>
+                            <div class="player-stat-line">
+                                <span class="label">Score:</span>
+                                <span class="value">N/A</span>
+                            </div>
+                            <div class="player-stat-line">
+                                <span class="label">Rank:</span>
+                                <span class="value">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                getRankScoreContainer.style.display = "block";
+                getRankScoreContainer.innerHTML = rank_card;
+            }
+
+        }
+    }
+
+    //////////////////////////////////////// Display Teams Plyer Data (Team A vs Team B) /////////////////////////////////////////////
+    const displayTeams = (players) => {
+        const getTeamAContainer = document.querySelector(".team-A");
+        const getTeamBContainer = document.querySelector(".team-B")
+
+        const getTeam_A = document.querySelector(".team-body-a");
+        const getTeam_B = document.querySelector(".team-body-b");
+
+        let teamHtmlA = "";
+        let teamHtmlB = "";
+        let totalScoreA = 0;
+        let totalScoreB = 0;
+        let countA = 0;
+        let countB = 0;
+
+        try {
+            players.forEach((player, index) => {
+                if (!player?.email) return; // Safeguard
+
+                const email = player.email;
+                const name = player.name || "No Name";
+                const score = parseFloat(player.score) || 0;
+                const rank = index + 1;
+                const avatar = player.icon || `https://i.pravatar.cc/50?u=${email}`;
+                const team = player.team
+
+                console.log("EMAILS:", email, team)
+
+                const playerHtml = `
+                    <div class="player">
+                        <img src="${player.email === spEmail ? spAvartar : avatar}" class="avatar">
+                        <div class="player-info">
+                            <h4>${name}${rank === 1 ? ' <span class="top-badge">Top Scorer</span>' : ''}</h4>
+                            <p>Rank: ${rank}</p>
+                        </div>
+                        <div class="score_">${score}</div>
+                    </div>
+                `;
+
+                //Company - Branches Decision
+                if (team === "ISS Testing Team") {
+                    const getTeamAHeader = document.getElementsByClassName("team-header-a")[0];
+
+                    const score = parseFloat(player.score) || 0;
+                    countA++;
+                    totalScoreA += score;
+
+                    const avgScoreA = countA > 0 ? (totalScoreA / countA).toFixed(0) : 0
+
+                    const teamAHeader = document.querySelector(".team-header-a");
+                    if (teamAHeader) {
+                        teamAHeader.innerHTML = `${player.team} <span>Avg Scores: ${avgScoreA} pts</span>`;
+                    }
+
+                    teamHtmlA += playerHtml;
+
+                    getTeamAContainer.style.display = "block"
+                } else if (team === "Coders") {
+                    const getTeamAHeader = document.getElementsByClassName("team-header-b")[0];
+
+                    const score = parseFloat(player.score) || 0;
+                    countB++;
+                    totalScoreB += score;
+
+                    const avgScoreB = countB > 0 ? (totalScoreB / countB).toFixed(0) : 0
+
+                    const teamAHeader = document.querySelector(".team-header-b");
+                    if (teamAHeader) {
+                        teamAHeader.innerHTML = `${player.team} <span>Avg Scores: ${avgScoreB} pts</span>`;
+                    }
+
+                    teamHtmlB += playerHtml;
+
+                    getTeamBContainer.style.display = "block"
+                }       
+            });
+
+            getTeam_A.innerHTML = teamHtmlA;
+            getTeam_B.innerHTML = teamHtmlB;
+
+        } catch (error) {
+            console.log("Error showing Teams Data", error);
+        }
+    };
+
+    //////////////////////////////////////// Display calculating Winner and Winner /////////////////////////////////////////////
+    const checkEndDateAndRevealWinner = (players, endDateString) => {
+        const winnerBanner = document.getElementById("winner-banner");
+        const progressBanner = document.getElementById("progress-banner");
+        const loadingSpinner = document.getElementById("loading-spinner");
+        const rightSide = document.getElementById("sec-inner-rightSide");
+
+        let score_team_A = 0;
+        let score_team_B = 0;
+        let teamNameA = '';
+        let teamNameB = '';
+        let countA = 0;
+        let countB = 0;
+        let avgScoreA;
+        let avgScoreB;
+
+
+
+        const now = new Date();
+        const endDate = new Date(endDateString);
+
+        if (now >= endDate) {
+            players.forEach((player) => {
+                if (!player?.email) return;
+
+                const email = player.email;
+                const team = player.team;
+                const score = parseFloat(player.score) || 0;
+
+                if (email.includes("@instituteofsustainabilitystudies.com") && team === "ISS Testing Team") {
+                    score_team_A += score;
+                    countA++;
+                    teamNameA = player.team || "Team A";
+                } else if (email.includes("@instituteofsustainabilitystudies.com") && team === "Coders") {
+                    score_team_B += score;
+                    countB++;
+                    teamNameB = player.team || "Team B";
+                }
+            });
+
+
+            avgScoreA = countA > 0 ? (score_team_A / countA).toFixed(0) : 0;
+            avgScoreB = countB > 0 ? (score_team_B / countB).toFixed(0) : 0;
+
+            let winningTeam;
+            
+            if (avgScoreA > avgScoreB) {
+                winningTeam = { name: teamNameA, score: avgScoreA };
+            } else if (avgScoreB > avgScoreA) {
+                winningTeam = { name: teamNameB, score: avgScoreB };
+            } else {
+                winningTeam = { name: "It's a tie!", score: avgScoreA }; // or avgScoreB, same in a tie
+            }
+
+
+            // Display winner
+            winnerBanner.innerHTML = `🏅 Winning Team: ${winningTeam.name} (${winningTeam.score} pts)`;
+            winnerBanner.style.display = "block";
+            progressBanner.style.display = "none";
+        } else {
+            winnerBanner.style.display = "none";
+            progressBanner.style.display = "block";
+        }
+
+        // Hide spinner and show content
+        if (loadingSpinner) loadingSpinner.style.display = "none";
+        if (rightSide) rightSide.style.display = "block";
+    };
+
+
+
+    //////////////////////////////////////////////// Display All Single Players (fOR None-Team Players) ///////////////////////////////////////////////////////
+    const fetchAllSinglePlayers = (players) => {
+        try {
+            const leaderboardContainer = document.querySelector(".leaderboard-container");
+            leaderboardContainer.innerHTML = "";
+
+            const medals = ["🥇", "🥈", "🥉"];
+            const topThree = players.slice(0, 3);
+            const rest = players.slice(3, 6);
+
+            // Top 3
+            topThree.forEach((player, index) => {
+                const starsCount = Math.max(1, Math.round((parseFloat(player.score) / parseFloat(topThree[0].score)) * 5));
+                const stars = "★".repeat(starsCount).padEnd(5, "☆");
+
+                const card = `
+                    <div class="leaderboard-card top-three">
+                        <div class="leaderboard-left">
+                            <div class="medal">${medals[index]}</div>
+                            <img class="player-img" src="${player.email === spEmail ? spAvartar : player.icon}" alt="${player.name}" />
+                            <div>
+                            <div class="player-name">${player.name}</div>
+                            </div>
+                        </div>
+                        <div class="score">${parseFloat(player.score)}</div>
+                    </div>
+                `;
+                leaderboardContainer.innerHTML += card;
+            });
+
+            // 4th–6th
+            rest.forEach((player, i) => {
+                const card = `
+                    <div class="leaderboard-card rest">
+                    <div class="leaderboard-left">
+                        <div class="medal">${i + 4}.</div>
+                        <img class="player-img" src="${player.icon}" alt="${player.name}" />
+                        <div class="player-name">${player.name}</div>
+                    </div>
+                    <div class="score">${parseFloat(player.score)}</div>
+                    </div>
+                `;
+                leaderboardContainer.innerHTML += card;
+            });
+        } catch (error) {
+            console.log("Error displaying All single Players:", error)
+        }
+    }
+
+
+    // Locking and unlocking logic
+    async function handleGridLocking(userId) {
+        const enrollments = await fetchEnrollments(userId);
+
+        // Ensure enrollments is an array before applying filter
+        if (!Array.isArray(enrollments)) {
+            console.error("Unexpected API Response: Expected an array but got:", enrollments);
+            return;
+        }
+
+        const nonPaidCourses = [
+            "Preview - ISS Online Platform",
+            "Certificate in Business Sustainability - Free Course",
+            "Diploma in Business Sustainability | User Testing",
+            "ISS Events"
+        ]
+
+        const shortCoursesList = [
+            "ESG Foundations",
+            "Sustainability Strategy and Development",
+            "Carbon & Climate Action",
+            "Circular Economy and Sustainable Products: Foundations",
+            "Waste Management",
+            "Water Management",
+            "Transportation and Business Travel",
+            "Social Impacts and DEI",
+            "Biodiversity Foundations",
+            "Foundations of Sustainable Finance",
+            "Foundations of ESG Reporting",
+            "Foundations of Sustainable Operations",
+            "Understanding Sustainable Supply Chains",
+            "Basics of Green Marketing and Communication",
+            "ESG for Sales Teams",
+            "ROI of Sustainability",
+            "Corporate Culture and Sustainability Performance"
+        ];
+
+        // Conditions Logic
+        const activePaidCourses = enrollments.filter((paidCourse) => !nonPaidCourses.includes(paidCourse.course_name) && (paidCourse.expired === false && !shortCoursesList.includes(paidCourse.course_name))).map((enrollment) => enrollment.course_name)
+        console.log("PAID-COURSE: =>", activePaidCourses);
+
+        const freeCourses = enrollments.filter((course) => nonPaidCourses.includes(course.course_name) && (!shortCoursesList.includes(course.course_name) && course.course_name !== "ISS Events" && course.expired !== true) ).map((enrollment) => enrollment.course_name)
+        console.log("FREE-COURSES: =>", freeCourses);
+
+        const shortCourses = enrollments.filter((course) => shortCoursesList.includes(course.course_name) && course.expired !== true).map((enrollment) => enrollment.course_name)
+        console.log("SHORT-COURSES: =>", shortCourses);
+
+        const liveEvents = enrollments.filter((course) => course.course_name === "ISS Events" && course.expired !== true).map((enrollment) => enrollment.course_name)
+        console.log("LIVE-EVENT: =>", liveEvents);
+
+        const expiredCourses = enrollments.filter((course) => course.expired === true).map((enrollment) => enrollment.course_name);
+        console.log("HAS-EXPIRED-COURSE:=>", expiredCourses)
+
+        // Reroute the Event page Link
+        const liveEventsName = enrollments.filter((course) => course.course_name === "ISS Events" && course.expired !== true).map((enrollment) => enrollment)[0]
+
+        const getEvent = document.getElementById("event");
+
+        if (getEvent) {
+            const eventLink = getEvent.querySelector("a");
+
+            if (eventLink) {
+                if (liveEventsName && liveEventsName.course_name === "ISS Events") {
+                eventLink.href = "https://courses.instituteofsustainabilitystudies.com/courses/take/ISS-Events";
+                } else {
+                eventLink.href = "https://courses.instituteofsustainabilitystudies.com/pages/live-events";
+                }
+            }
+        }
+
+
+
+        // DOM Elements
+        const myCourseGrid = document.getElementById("my-course")
+        const certGrid = document.getElementById("certificate");
+        const commGrid = document.getElementById("community");
+        const eventGrid = document.getElementById("event");
+        const short_courseGrid = document.getElementById("short")
+        const boardGrid = document.getElementById("leaderboard")
+        const discoverGrid = document.getElementById("discover")
+
+        const getLockedIcon = document.querySelectorAll(".lock-icon");
+
+
+        // Dashboard Unlocking Logic
+        if (activePaidCourses.length > 0) {
+            console.log("Active Courses Exist - Unlock all Grids");
+
+            myCourseGrid.classList.remove("locked");
+            short_courseGrid.classList.remove("locked")
+            certGrid.classList.remove("locked")
+            if (boardGrid) boardGrid.classList.remove("locked");
+            commGrid.classList.remove("locked")
+            eventGrid.classList.remove("locked")
+
+            getLockedIcon.forEach((key) => {
+                key.style.visibility = "hidden"
+            })
+
+            if (mainCourseEle) {
+                const courseTitle = mainCourseEle.querySelector("p");
+                if (courseTitle) courseTitle.textContent = "My Courses";
+            }
+
+            return;
+        }
+        else if (freeCourses.length > 0 && activePaidCourses.length === 0 && shortCourses.length === 0) {
+            console.log("Only Free Courses Exist - Unlock only My-Course Grid");
+
+            myCourseGrid.classList.remove("locked")
+            getLockedIcon[0].style.visibility = "hidden"
+
+            certGrid.style.marginBottom = "20px";
+            commGrid.style.marginBottom = "20px"
+            eventGrid.style.marginBottom = "20px"
+            short_courseGrid.style.marginBottom = "20px"
+            discoverGrid.style.marginTop = "10px"
+
+            myCourseGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "20px"
+                this.style.marginBottom = "20px"
+            });
+
+            myCourseGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = ""
+                this.style.marginBottom = ""
+            });
+
+            discoverGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "20px"
+
+            });
+
+            discoverGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = ""
+                this.style.marginBottom = ""
+            });
+
+            document.querySelectorAll(".locked a").forEach((link, index) => {
+                link.removeAttribute("href");
+                link.style.pointerEvents = "none";
+                link.style.cursor = "default";
+            });
+
+            const mainCourseEle = document.querySelector(".my-courses");
+            const courseTitle = mainCourseEle.querySelector("p");
+
+            courseTitle.textContent = "My Courses";
+
+            return
+
+        }
+        else if (liveEvents.length > 0 && activePaidCourses.length === 0 && shortCourses.length === 0) {
+            console.log("Only Live Event Courses Exist - Unlock only My Live Event Grid");
+
+            eventGrid.classList.remove("locked")
+            getLockedIcon[4].style.visibility = "hidden"
+
+            myCourseGrid.style.marginTop = "20px"
+            certGrid.style.marginTop = "20px";
+            certGrid.style.marginBottom = "20px";
+            short_courseGrid.style.marginBottom = "20px"
+
+            discoverGrid.style.marginTop = "10px"
+
+            eventGrid.style.transition = "margin 0.3s ease";
+
+            eventGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "20px"
+                this.style.marginBottom = "20px"
+            });
+
+            eventGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = ""
+                this.style.marginBottom = ""
+            });
+
+            document.querySelectorAll(".locked a").forEach((link, index) => {
+                link.removeAttribute("href");
+                link.style.pointerEvents = "none";
+                link.style.cursor = "default";
+            });
+
+            const mainCourseEle = document.querySelector(".my-courses");
+            const courseTitle = mainCourseEle.querySelector("p");
+
+            courseTitle.textContent = "Masterclass Live Events";
+
+            //Get Today's Task to complete Parent Element
+            const getTodayTaskEle = document.querySelector(".todaytask-wrapper")
+            getTodayTaskEle.style.marginBottom = "70px";
+
+            return
+
+        }
+        else if (shortCourses.length > 0 && (freeCourses.length === 0 && activePaidCourses.length === 0 || liveEvents.length > 0)) {
+            console.log("Only Short Course Exist - Unlock only My-Short and Cert Grid or Unlock Shorts, Cert and Events");
+
+            //Major Class Lock
+            short_courseGrid.classList.remove("locked");
+            certGrid.classList.remove("locked");
+            eventGrid.classList.remove("locked");
+
+            getLockedIcon[1].style.visibility = "hidden"
+            getLockedIcon[2].style.visibility = "hidden"
+            getLockedIcon[4].style.visibility = "hidden"
+
+            short_courseGrid.style.marginTop = "-8px"
+
+            short_courseGrid.style.transition = "margin 0.3s ease";
+
+            certGrid.style.transition = "margin 0.3s ease";
+
+            eventGrid.style.transition = "margin 0.3s ease";
+
+            discoverGrid.style.transition = "margin 0.3s ease";
+
+            //On hover make margin Top/Bottom Equal
+            short_courseGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "8px"
+                this.style.marginBottom = "20px"
+            });
+
+            short_courseGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = "-8px"
+                this.style.marginBottom = ""
+            });
+
+            certGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "20px"
+                this.style.marginBottom = "20px"
+            });
+
+            certGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = ""
+                this.style.marginBottom = ""
+            });
+
+            eventGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "20px"
+                this.style.marginBottom = "20px"
+            });
+
+            eventGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = ""
+                this.style.marginBottom = ""
+            });
+
+            discoverGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "20px"
+
+            });
+
+            discoverGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = ""
+                this.style.marginBottom = ""
+            });
+
+            document.querySelectorAll(".locked a").forEach((link, index) => {
+                link.removeAttribute("href");
+                link.style.pointerEvents = "none";
+                link.style.cursor = "default";
+            });
+
+            const mainCourseEle = document.querySelector(".my-courses");
+            const courseTitle = mainCourseEle.querySelector("p");
+
+            courseTitle.textContent = "My Courses";
+
+            return
+
+        }
+        else if (shortCourses.length > 0 && (freeCourses.length > 0 || liveEvents.length > 0)) {
+            console.log("Short Course and Free Courses Exist - Unlock My-Short, My-Cert, and My-Course Grid");
+
+            //Major Class Lock
+            short_courseGrid.classList.remove("locked");
+            myCourseGrid.classList.remove("locked");
+            certGrid.classList.remove("locked");
+            eventGrid.classList.remove("locked");
+
+            getLockedIcon[0].style.visibility = "hidden"
+            getLockedIcon[1].style.visibility = "hidden"
+            getLockedIcon[3].style.visibility = "hidden"
+            getLockedIcon[4].style.visibility = "hidden"
+
+
+            commGrid.style.marginBottom = "20px"
+
+            //On hover make margin Top/Bottom Equal
+            short_courseGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "20px"
+                this.style.marginBottom = "20px"
+            });
+
+            short_courseGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = ""
+                this.style.marginBottom = ""
+            });
+
+            certGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "5px"
+                this.style.marginBottom = "20px"
+            });
+
+            certGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = ""
+                this.style.marginBottom = ""
+            });
+
+            discoverGrid.addEventListener("mouseenter", function () {
+                this.style.marginTop = "20px"
+
+            });
+
+            discoverGrid.addEventListener("mouseleave", function () {
+                this.style.marginTop = ""
+                this.style.marginBottom = ""
+            });
+
+            document.querySelectorAll(".locked a").forEach((link, index) => {
+                link.removeAttribute("href");
+                link.style.pointerEvents = "none";
+                link.style.cursor = "default";
+            });
+
+            const mainCourseEle = document.querySelector(".my-courses");
+            const courseTitle = mainCourseEle.querySelector("p");
+
+            courseTitle.textContent = "My Courses";
+
+            return
+        }
+        else if (expiredCourses.length > 0 && activePaidCourses.length === 0 && freeCourses.length === 0 && shortCourses.length === 0) {
+            console.log("Only Expired Courses Exist - Lock all grids");
+
+            myCourseGrid.classList.add("locked")
+            short_courseGrid.classList.add("locked")
+            eventGrid.classList.add("locked")
+            certGrid.classList.add("locked")
+            if (boardGrid) boardGrid.classList.add("locked");
+
+            document.querySelectorAll(".locked a").forEach(link => {
+                link.removeAttribute("href");
+                link.style.pointerEvents = "none";
+                link.style.cursor = "default";
+            });
+
+        }
+        else {
+            console.log("No Active Enrollment - Lock all grids");
+
+            myCourseGrid.style.marginTop = "20px"
+            myCourseGrid.style.marginBottom = "20px"
+            certGrid.style.marginBottom = "20px"
+            commGrid.style.marginBottom = "20px"
+            eventGrid.style.marginBottom = "20px"
+            short_courseGrid.style.marginBottom = "20px"
+            discoverGrid.style.marginTop = "10px"
+
+            document.querySelectorAll(".locked a").forEach(link => {
+                link.removeAttribute("href");
+                link.style.pointerEvents = "none";
+                link.style.cursor = "default";
+            });
+        }
+
+    }
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+        waitForUserId((userId) => {
+            user_id = userId
+            loadProfileInfo(userId)
+            fetchUser(userId).then(user => console.log(user || "User not found"));
+            handleGridLocking(userId);
+        });
+    });
+
+
+</script>

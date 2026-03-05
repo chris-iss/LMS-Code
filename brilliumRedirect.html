@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    #loading-spinner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgb(1, 22, 28);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      flex-direction: column;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #ddd;
+      border-top: 5px solid #06c168;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .spinner-logo {
+      width: 30px;
+      height: 30px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    html,
+    body {
+      width: 100%;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      font-family: 'Inter', sans-serif;
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dashboard-container {
+      display: flex;
+      width: 100vw !important;
+      max-width: none !important;
+      margin: 0 auto;
+      padding: 0 !important;
+      margin-top: -20px;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .redirect-text {
+      font-size: 18px;
+      font-weight: 500;
+      text-align: center;
+      margin-top: -10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <div id="loading-spinner">
+      <div class="spinner">
+        <img src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2024/12/15201453/ISS_Logo_png.png" alt="ISS Logo" class="spinner-logo">
+      </div>
+      <p class="redirect-text">Redirecting you to your assessment...</p>
+    </div>
+  </div>
+
+  <script>
+    async function startAssessment() {
+      const firstName = localStorage.getItem("student_firstName");
+      const lastName = localStorage.getItem("student_lastName");
+      const email = localStorage.getItem("student_email");
+
+      if (!firstName || !lastName || !email) {
+        alert("Missing student information. Please contact support.");
+        return;
+      }
+
+      console.log("FRONTEND-DATA:", firstName, lastName, email)
+
+      try {
+        console.log("Attempting request to Brillium function...");
+        const response = await fetch("https://nexus-sys.netlify.app/.netlify/functions/registerBrilliumRespondent", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ firstName, lastName, email })
+        });
+
+        const data = await response.json();
+
+        if (data.link) {
+          window.location.href = data.link;
+        } else {
+          alert("Failed to get redirect URL from Brillium.");
+        }
+      } catch (error) {
+        console.error("Error during registration:", error);
+        alert("Something went wrong. Please try again later.");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", startAssessment);
+  </script>
+
+</body>
+</html>

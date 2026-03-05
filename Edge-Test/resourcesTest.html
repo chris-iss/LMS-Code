@@ -1,0 +1,3901 @@
+
+<!-- Styles -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+    #loading-spinner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgb(1, 22, 28);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+    }
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #ddd;
+        border-top: 5px solid #06c168;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        animation: spin 1s linear infinite;
+    }
+
+    .spinner-logo {
+        width: 30px;
+        /* Adjust size as needed */
+        height: 30px;
+        /* Ensure it's square */
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .pagination button {
+        padding: 8px 15px;
+        border: none;
+        background-color: #06C168;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .pagination button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Prevent horizontal overflow */
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        min-height: 100vh;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+
+    .header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        display: none;
+    }
+
+    .main-content {
+        margin-top: 100px;
+    }
+
+    /* Adjust Logo Size */
+
+    .header__logo img {
+        max-width: 130px !important;
+        height: auto !important;
+    }
+
+    /* Fix Notification Icons */
+
+    .notification-pane-instance {
+        width: 24px !important;
+        height: 24px !important;
+        position: relative !important;
+    }
+
+    /* Resize User Avatar */
+
+    .header__user-avatar {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 50%;
+    }
+
+    /* Adjust Navigation Alignment */
+
+    .header__nav {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 15px !important;
+    }
+
+    /* Fix Dropdown Button */
+
+    .dropdown__toggle-button {
+        font-size: 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px;
+    }
+
+    /* Fix Header Text Alignment */
+
+    .header__nav-item a {
+        font-size: 14px !important;
+        color: white !important;
+    }
+
+    /* Fix Large Notification Icons */
+
+    .header__mobile-menu-wrapper,
+    .header__mobile-button {
+        transform: scale(0.8) !important;
+        max-width: 40px !important;
+    }
+
+    /* Hide the first bell icon */
+
+    .header .notification-pane-instance:first-of-type {
+        display: none !important;
+    }
+
+    main.custom,
+    .rich-text__container,
+    .section__content,
+    .dashboard-container {
+        display: flex;
+        width: 100vw !important;
+        max-width: none !important;
+        margin: 0 auto;
+        padding: 0 !important;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    .dashboard-container {
+        margin-top: -20px;
+    }
+
+    /*LEFT-SIDE*/
+
+    .leftSide {
+        position: relative;
+        flex: 1.7;
+        background-color: #fff;
+        overflow-x: none !important;
+        height: 0 auto;
+    }
+
+    .leftSide-inner-wrapper {
+        position: relative;
+    }
+
+    .first-nav-item {
+        margin-top: 20px !important;
+    }
+
+    .leftSide img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .leftSide .img-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        display: flex;
+        gap: 11px;
+    }
+
+    .leftSide .img-container p {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .dashboard-icon-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        max-width: 225px;
+        height: 50px;
+        gap: 10px;
+        margin-top: 20px;
+        margin-left: 20px;
+        border-radius: 15px;
+        padding-left: 20px;
+    }
+
+    .dashboard-icon-container.active,
+    .dashboard-icon-course.active {
+        background-color: rgba(198, 205, 243, 0.537) !important;
+        color: #000 !important;
+        border-radius: 15px;
+    }
+
+    .dashboard-icon-container img {
+        width: 23px;
+        height: 23px;
+    }
+
+    .dashboard-icon-container p {
+        font-size: 20px;
+        padding-top: 20px;
+    }
+
+    .iss-logo-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+        margin-left: 20px;
+    }
+
+    .iss-logo-container p {
+        font-size: 15px !important;
+        padding-top: 20px;
+    }
+
+    .dashboard-icon-course {
+        display: flex;
+        align-items: center;
+        max-width: 225px;
+        height: 50px;
+        gap: 10px;
+        margin-top: 2px;
+        margin-left: 20px;
+        padding-left: 20px;
+    }
+
+    .dashboard-icon-course:hover {
+        background-color: rgba(198, 205, 243, 0.537);
+        border-radius: 15px;
+        max-width: 225px;
+    }
+
+    .dashboard-icon-course img {
+        width: 23px;
+        height: 23px;
+    }
+
+    .dashboard-icon-course p {
+        font-size: 18px;
+        padding-top: 20px;
+    }
+
+    .spacer {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        max-width: 220px;
+        height: 300px;
+        background-color: #fff;
+        margin-left: 40px;
+        margin-top: 40px;
+        margin-bottom: 50px;
+        border-radius: 15px;
+    }
+
+     .spacer p {
+        text-align: center;
+        font-size: 20px;
+        color: #fff;
+        margin-top: 5px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .spacer img {
+        width: 130px;
+        height: 30px;
+        margin-top: -20px;
+    }
+
+    .spacer a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        background-color: #fff;
+        color: #fff;
+        width: 150px;
+        height: 40px;
+        border-radius: 100px;
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        border: none
+    }
+
+
+    .settings-container {
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+        padding-bottom: 20px;
+        background-color: #ffffff;
+        margin-left: 20px;
+        margin-top: 12px;
+        border-radius: 15px;
+        box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    /* Move close icon to the right */
+    #set-close {
+        position: absolute;
+        right: 10px;
+        /* Ensure proper spacing */
+        top: 10px;
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    /* Add hover effect to the settings list */
+    .settings-admin,
+    .settings-dashboard,
+    .settings-account,
+    .settings-support,
+    .settings-sign-out {
+        display: flex;
+        align-items: center;
+        padding: 10px 25px;
+        gap: 10px;
+        transition: background-color 0.3s ease-in-out;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #000;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .settings-admin:hover,
+    .settings-dashboard:hover,
+    .settings-account:hover,
+    .settings-support:hover,
+    .settings-sign-out:hover {
+        background-color: rgba(198, 205, 243, 0.537);
+    }
+
+    .settings-admin a,
+    .settings-dashboard a,
+    .settings-account a,
+    .settings-support a,
+    .settings-sign-out a {
+        text-decoration: none;
+        color: inherit;
+        flex-grow: 1;
+    }
+
+    .settings-admin img,
+    .settings-dashboard img,
+    .settings-account img,
+    .settings-support img,
+    .settings-sign-out img {
+        width: 20px;
+        height: 20px;
+    }
+
+    #iss-close {
+        display: none;
+    }
+
+
+    /************************************************ LEFT-SIDE END **********************************************/
+    /************************************************ RightSide CSS *********************************************/
+
+    .rightSide {
+        height: auto;
+        flex: 7;
+        background-color: rgba(212, 218, 248, 0.355);
+    }
+
+    .welcome-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .welcome-wrapper img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    #user-profile-img {
+        margin-right: 30px;
+        margin-top: 30px;
+    }
+
+    /* COMMUNITY BANNER DISPLAYS */
+    .iss-id {
+        display: none;
+        margin-bottom: 30px;
+    }
+
+    .encirc-id {
+        display: none;
+    }
+
+    .furthr-id {
+        display: none;
+    }
+
+    .progress-text {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background-color: #E6E6E6 !important;
+        color: #06c168 !important;
+        border-radius: 100px !important;
+        width: 43%;
+        max-width: 400px;
+        height: 24px;
+        font-weight: 400;
+        font-size: 15px !important;
+        margin-top: 2px;
+    }
+
+
+
+    .welcome-user-container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: #fff;
+        height: auto;
+        padding-left: 40px;
+        padding-bottom: 28px;
+        margin-top: 20px;
+        border-radius: 15px;
+        overflow-y: hidden !important;
+    }
+
+    .welcome-img-icon {
+        position: absolute;
+        right: 40;
+        top: 25;
+    }
+
+    .welcome-img-icon img {
+        width: 70px;
+        height: 70px;
+        clip-path: circle(50%);
+    }
+
+    #welcome-open-icon {
+        display: none;
+    }
+
+    .welcome-user-container p {
+        font-weight: 700;
+        color: #000;
+        font-size: 20px;
+        padding-top: 20px;
+    }
+
+    .welcome-user-container span {
+        padding-bottom: 100px;
+        font-size: 20px;
+        color: #6b6b6b;
+    }
+
+    /* Banner Container */
+
+    .banner-container {
+        display: flex;
+        gap: 30px;
+        width: 100%;
+        max-width: 1500px;
+        margin-top: 10px;
+    }
+
+    .banner-inner-leftCol {
+        width: 100%;
+        border-radius: 15px;
+        margin-bottom: 50px;
+    }
+
+    /* Left Banner (Blue Section) */
+
+    .left-banner {
+        background-color: #5028a3;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 20px;
+        padding-left: 30px;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+        flex: 1.6;
+        /* Takes more space */
+        min-height: 200px;
+    }
+
+    /* Text Content */
+
+    .banner-content {
+        max-width: 60%;
+    }
+
+    .banner-content p {
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    /* Button */
+
+    .enroll-btn {
+        display: inline-block;
+        background-color: white;
+        color: #5028a3;
+        padding: 10px 15px;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 100px;
+        transition: 0.3s ease;
+    }
+
+    .enroll-btn:hover {
+        background-color: #06c168;
+        color: #fff;
+    }
+
+    /* Image Section */
+
+    .banner-image {
+        position: absolute;
+        bottom: -5px;
+        /* Moves the image slightly out of the box */
+        right: 0;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-end;
+        width: 200px;
+        height: auto;
+    }
+
+    .banner-image img {
+        width: 290px;
+        height: 250px;
+        transform: translateY(10px);
+        transform: translateX(-30px);
+    }
+
+    /* Right Banner (Red Section) */
+
+    .right-banner {
+        flex: 1;
+    }
+
+    .right-banner p {
+        margin-top: 0;
+        font-size: 20px;
+    }
+
+    .event-wrapper {
+        display: flex;
+        align-items: center;
+        max-width: 1200px;
+        height: auto;
+        background-color: #fff;
+        border-radius: 15px;
+    }
+
+    .whitepaper-wrapper {
+        display: flex;
+        align-items: center;
+        max-width: 1200px;
+        height: auto;
+        background-color: #fff;
+        border-radius: 15px;
+        margin-top: 22px;
+    }
+
+
+
+    #white-text-id a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        background-color: #06C168;
+        color: #fff;
+        width: 187px !important;
+        height: 35px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 10px;
+        margin-left: 15px;
+        margin-bottom: 30px;
+        cursor: pointer;
+        border: none
+    }
+
+
+    .event-text {
+        flex: 2;
+    }
+
+    .event-person-img {
+        width: 150px;
+        /* or whatever size you want */
+        height: 150px;
+        /* must match width for a perfect circle */
+        border-radius: 50%;
+        overflow: hidden;
+        /* ensures the image doesn't spill outside */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .event-person-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* keeps proportions while filling the circle */
+        border-radius: 50%;
+    }
+
+    .event-text h5 {
+        padding-left: 15px;
+        padding-top: 25px;
+        color: #ff6938;
+    }
+
+    .event-text p {
+        padding-left: 15px;
+        color: #000;
+        font-weight: 700;
+        margin-top: -17px;
+    }
+
+    .event-speaker {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: -10px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #000;
+        padding-left: 15px;
+    }
+
+    .event-speaker img {
+        width: 13px;
+        height: 13px;
+    }
+
+
+    .event-details {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: -10px;
+        font-size: 13px;
+        font-weight: bold;
+        color: #000;
+        padding-left: 15px;
+    }
+
+    .event-details img {
+        width: 13px;
+        height: 13px;
+    }
+
+    .event-text a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        background-color: #06C168;
+        color: #fff;
+        width: 140px;
+        height: 35px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 10px;
+        margin-left: 15px;
+        margin-bottom: 30px;
+        cursor: pointer;
+        border: none
+    }
+
+    .event-person-img img {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        clip-path: circle(50%);
+        width: 120px;
+        height: 120px;
+    }
+
+    /* My Courses Section */
+
+    .my-courses {
+        margin-top: 20px;
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    .my-courses p {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    /* Courses Grid */
+
+    .courses-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    /* Course Card */
+
+    .course-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        padding: 15px;
+        width: 100% !important;
+    }
+
+    .course-card:hover {
+        transform: scale(1.05);
+    }
+
+    .course-card img {
+        width: 100%;
+        height: 140px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .course-card h3 {
+        font-size: 15px;
+        margin: 10px 0;
+    }
+
+    /* Progress Bar */
+
+    .progress-container {
+        background: #e0e0e0;
+        height: 8px;
+        border-radius: 50px;
+        margin: 10px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0;
+        background: #06C168;
+        border-radius: 50px;
+        transition: width 1s ease-in-out;
+    }
+
+    /* Continue Learning Button */
+
+    .continue-btn {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background-color: #06C168 !important;
+        color: white !important;
+        text-decoration: none !important;
+        border-radius: 100px !important;
+        width: 60%;
+        max-width: 400px;
+        height: 40px;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .continue-btn:hover {
+        background-color: #218838;
+    }
+
+    .leaderborad-todaytask-wrapper {
+        display: flex;
+        justify-content: space-between;
+        font-size: 20px;
+        gap: 30px;
+        margin-top: 20px;
+        margin-bottom: 30px;
+
+        min-height: 300px;
+        align-items: stretch;
+    }
+
+    .leaderboard-main-wrapper {
+        background-color: #fff;
+        min-height: 380px;
+    }
+
+    .leaderboard-hor-wrapper {
+        display: flex;
+        justify-content: center;
+        /* Center content */
+        align-items: flex-end;
+        /* Align items to the bottom */
+        gap: 10px;
+        /* Space between leaderboard items */
+        flex-wrap: wrap;
+        /* Allow items to wrap on smaller screens */
+        text-align: center;
+    }
+
+    .leaderboard-hor-wrapper-child-1,
+    .leaderboard-hor-wrapper-child-2,
+    .leaderboard-hor-wrapper-child-3 {
+        display: flex;
+        flex-direction: column;
+        /* Stack image and text */
+        align-items: center;
+        justify-content: flex-end;
+        max-width: 90px;
+        min-height: auto;
+        /* Adjust height to prevent text overlap */
+        background-color: transparent;
+        position: relative;
+        margin-top: 20px;
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+
+    .leaderboard-hor-wrapper-child-1 {
+        background-color: #06c168;
+        border-radius: 100%;
+    }
+
+    .leaderboard-hor-wrapper-child-2 {
+        background-color: #d9d9d9;
+        border-radius: 100%;
+    }
+
+    .leaderboard-hor-wrapper-child-3 {
+        background-color: #d0c30c;
+        border-radius: 100%;
+    }
+
+    .leaderboard-hor-wrapper-child-1 img,
+    .leaderboard-hor-wrapper-child-2 img,
+    .leaderboard-hor-wrapper-child-3 img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid white;
+    }
+
+    .leaderboard-position {
+        position: absolute;
+        bottom: -32px;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+        color: black;
+    }
+
+    /* Custom Background Colors */
+    .leaderboard-hor-wrapper-child-1::before {
+        content: "🥇";
+        position: absolute;
+        top: -25px;
+        font-size: 24px;
+    }
+
+    .leaderboard-hor-wrapper-child-2::before {
+        content: "🥈";
+        position: absolute;
+        top: -25px;
+        font-size: 24px;
+    }
+
+    .leaderboard-hor-wrapper-child-3::before {
+        content: "🥉";
+        position: absolute;
+        top: -25px;
+        font-size: 24px;
+    }
+
+    .order-position-wrapper {
+        margin: 20px;
+        margin-top: 50px;
+    }
+
+    .vertical-leaderboard-content {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        margin-bottom: 10px;
+    }
+
+    .vertical-leaderboard-content p {
+        font-size: 15px;
+    }
+
+    .vertical-leaderboard-content img {
+        width: 60px;
+        height: 60px;
+    }
+
+
+
+
+    .todaytask-wrapper {
+        flex: 1;
+    }
+
+    .todaytask-child-wrapper {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        border-radius: 15px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        height: auto;
+        border: 2px solid #06C168;
+        background-color: #fff;
+    }
+
+    .todaytask-inner-child-wrapper {
+        display: flex;
+        align-items: center;
+        width: 80%;
+        padding-left: 15px;
+        font-size: 18px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    .todaytask-inner-child-wrapper p {
+        padding-top: 20px;
+    }
+
+    .todaytask-inner-child-wrapper img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .todaytask-icon-wrapper {
+        width: 20%;
+    }
+
+    .todaytask-icon-wrapper img {
+        width: 50px;
+        height: 60px;
+        padding-top: 10px;
+    }
+
+    .comment-child-wrapper {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin-top: 20px;
+        border-radius: 15px;
+        height: auto;
+        background-color: #fff;
+    }
+
+    .comment-inner-child-wrapper {
+        display: flex;
+        align-items: center;
+        width: 80%;
+        padding-top: 10px;
+        padding-bottom: 10;
+        padding-left: 15px;
+        font-size: 18px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    .comment-inner-child-wrapper img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .comment-icon-wrapper {
+        width: 20%;
+    }
+
+    .comment-icon-wrapper img {
+        width: 50px;
+        height: 50px;
+    }
+
+    /* ISS Connect Community Section */
+
+    .iss-connect-community {
+        width: 100%;
+        max-width: 500px !important;
+        background: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .iss-connect-community a {
+        text-decoration: none;
+    }
+
+    .iss-connect-community:hover {
+        transform: scale(1.01);
+        cursor: pointer;
+    }
+
+    .iss-connect-community img {
+        width: 100%;
+    }
+
+    .iss-comm-text {
+        margin-top: 20px;
+        font-size: 20px;
+    }
+
+    .iss-connect-card {
+        margin-top: -14px;
+        width: 100%;
+        height: 140px;
+        box-shadow: -1px 0px 8px 4px rgba(81, 81, 81, 0.1);
+    }
+
+    .iss-connect-card-textImg {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+    }
+
+    .iss-connect-card-textImg p {
+        font-size: 17px;
+    }
+
+    .iss-connect-card-textImg img {
+        width: 135px;
+        height: 40px;
+    }
+
+    .community-subtitl-container {
+        margin-top: -15px;
+        margin-left: 20px;
+        font-family: 15px;
+        color: #525252;
+    }
+
+    .leftSide,
+    .rightSide {
+        padding-top: 10px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .modal {
+        display: none;
+        /* Hidden by default */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        overflow: auto;
+    }
+
+    .modal-content {
+        background-color: #f9f9f9;
+        margin: 10% auto;
+        padding: 40px;
+        width: 70%;
+        border-radius: 12px;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .modal-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .modal-lock-icon {
+        display: block;
+        margin: 0 auto 60px;
+        width: 70px;
+        height: 70px;
+    }
+
+    .modal-content h2 {
+        font-size: 35px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .modal-features {
+        text-align: center;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #555;
+    }
+
+    .modal-features li {
+        margin-bottom: 10px;
+        color: #000;
+        list-style-type: none;
+    }
+
+    .modal-enroll-button {
+        background-color: #06c168;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 100px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 20px;
+    }
+
+    .modal-enroll-button a {
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .modal-enroll-button:hover {
+        background-color: #218838;
+    }
+
+    .modal-footer {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #000;
+        padding: 10px 0;
+        color: #fff;
+        font-size: 14px;
+        border-radius: 0 0 12px 12px;
+        margin-top: 20px;
+    }
+
+    .close {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        float: right;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+        border: 1px solid #000;
+        background-color: #000;
+        border-radius: 100px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .close:hover {
+        color: #fff;
+        background-color: #06c168;
+        border: 1px solid #06c168;
+    }
+
+    /**Locked icons*/
+
+    .locked {
+        position: relative;
+        background-color: #d1d0d0;
+        opacity: 0.5;
+        border-radius: 15px;
+        cursor: not-allowed;
+        pointer-events: none;
+        max-width: 220px;
+        margin-left: 20px
+    }
+
+    .locked a {
+        margin-left: -2px;
+    }
+
+    .lock-icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 40px;
+        height: 40px;
+        transform: translate(220%, -50%);
+        font-size: 30px;
+        color: #333;
+        background: #93a39b !important;
+        border-radius: 50%;
+        padding: 5px;
+        pointer-events: auto !important;
+        cursor: pointer;
+    }
+
+    .lock-icon img {
+        width: 40px;
+        height: 40px;
+    }
+
+    #userName {
+        color: #000;
+    }
+
+    .no-data-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .iss-logo-link {
+        text-decoration: none;
+        color: inherit;
+        display: inline-block;
+    }
+
+    .enroll-btns {
+        width: 100%;
+        max-width: 350px;
+        color: #fff;
+    }
+
+    .footer {
+        display: none !important;
+    }
+
+    .my-footer {
+        width: 100%;
+        height: auto;
+        display: flex;
+        justify-content: space-between;
+        min-height: 100px;
+        background-color: #00292d;
+        color: #fff;
+        padding-top: 30px;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-bottom: 20px;
+        margin-top: auto;
+    }
+
+    .links ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+    }
+
+    .links ul li a {
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .links p {
+        padding-top: 20px;
+        padding-left: 30px;
+    }
+
+    .social-media {
+        display: flex;
+        gap: 12px;
+    }
+
+    .social-media img {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* ================= FILTER BUTTONS ================= */
+
+    .filter-container {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .filter-label {
+        font-size: 16px;
+        font-weight: 600;
+        color: #000;
+    }
+
+    /* Grid for buttons */
+    .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(5, auto);
+        gap: 10px;
+    }
+
+    /* Button style */
+    .filter-btn {
+        background-color: #fff;
+        color: #06C168;
+        border: 2px solid #06C168;
+        border-radius: 100px;
+        padding: 8px 20px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        min-width: 130px;
+        text-align: center;
+    }
+
+    /* Hover */
+    .filter-btn:hover {
+        background-color: #06C168;
+        color: #fff;
+    }
+
+    /* Active / Selected */
+    .filter-btn.active {
+        background-color: #06C168;
+        color: #fff;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+        .filter-grid {
+            grid-template-columns: 1fr;
+            width: 100%;
+        }
+
+        .filter-btn {
+            width: 100%;
+        }
+    }
+
+
+
+    /********************************************* Mobile CSS *************************************/
+
+    @media (max-width: 768px) {
+        .iss-connect-card {
+            width: 100%;
+            height: auto;
+            padding-bottom: 10px;
+            padding-right: 5px;
+        }
+
+        main.custom,
+        .rich-text__container,
+        .section__content,
+        .dashboard-container {
+            display: flex;
+            width: 100vw !important;
+            max-width: none !important;
+            margin: 0 auto;
+            padding: 0 !important;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        .dashboard-container {
+            margin-top: -40px !important;
+            margin-left: 16px !important;
+        }
+
+        .dashboard-container {
+            position: relative;
+            flex-direction: column;
+            height: 100vh;
+            width: 100% !important;
+            max-width: 100vw;
+            margin: 0 auto;
+            padding: 0 !important;
+            overflow-x: hidden;
+        }
+
+        .leftSide {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 80%;
+            height: 100vh;
+            background-color: #fff;
+            z-index: 1000;
+            padding-right: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .side-mobile-spacer {
+            height: 100%;
+            min-height: 180px;
+        }
+
+        .leftSide.open {
+            display: block;
+        }
+
+        .welcome-user-container {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            background-color: #fff !important;
+            padding-top: 60px;
+            padding-bottom: 20px;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            position: relative !important;
+            margin-top: 30px;
+        }
+
+        .spacer {
+            max-width: 300px;
+            overflow: hidden !important;
+        }
+
+        .welcome-text-container p {
+            font-size: 18px;
+        }
+
+        .welcome-text-container span {
+            font-size: 18px;
+        }
+
+        .welcome-img-icon {
+            position: absolute;
+            top: 15;
+            left: 70;
+            z-index: 1000px;
+        }
+
+        .welcome-img-icon img {
+            width: 50px !important;
+            height: 50px !important;
+            clip-path: circle(50%) !important;
+            margin-left: -30px !important;
+        }
+
+        #welcome-open-icon {
+            position: absolute;
+            right: 15px;
+            /* Reduce right margin to prevent overlap */
+            top: 15px;
+            /* Slightly adjust top margin for better alignment */
+            z-index: 1000;
+            /* Ensure it's above other elements */
+            display: block;
+        }
+
+        #welcome-open-icon img {
+            width: 28px;
+            /* Slightly smaller for mobile optimization */
+            height: 28px;
+        }
+
+        #iss-close {
+            display: block;
+        }
+
+        #iss-close img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .iss-logo-container {
+            max-width: 200px !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .iss-logo-container img {
+            width: 70px;
+            height: 70px;
+        }
+
+        .iss-logo-container p {
+            font-size: 16px !important;
+        }
+
+        .banner-inner-rightCol {
+            width: 100%;
+            margin-top: -90px !important;
+        }
+
+        /* Force alignment for navigation items */
+        .dashboard-icon-course {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            height: 50px !important;
+            gap: 10px !important;
+            padding-left: 20px !important;
+            font-family: 'Inter', sans-serif !important;
+            /* Ensure Thinkific font doesn't override */
+        }
+
+        /* Target text inside the navigation */
+        .dashboard-icon-course p {
+            font-size: 18px !important;
+            line-height: normal !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: left !important;
+            font-weight: 500 !important;
+            white-space: nowrap !important;
+        }
+
+        /* Make sure icons are aligned properly */
+        .dashboard-icon-course img {
+            width: 23px !important;
+            height: 23px !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* Override Thinkific's default styles on parent container */
+        #sideNav-container {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+        }
+
+        /* Ensure locked items have the same height */
+        .locked {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            height: 50px !important;
+            width: 100% !important;
+            opacity: 0.7 !important;
+        }
+
+        .banner-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .banner-content p {
+            font-size: 16px;
+        }
+
+        .banner-image img {
+            width: 150px;
+            height: 170px;
+        }
+
+        .banner-inner-leftCol {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .my-courses {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .courses-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .course-card {
+            width: 90%;
+            height: auto;
+        }
+
+        /*RightSide CSS*/
+        .rightSide {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+        }
+
+        .leaderborad-todaytask-wrapper {
+            flex-direction: column;
+        }
+
+        .leaderboard-wrapper {
+            width: 100%;
+            margin-top: -2px;
+        }
+
+        .todaytask-wrapper {
+            margin-top: -2px;
+            width: 100%;
+        }
+
+        .event-person-img img {
+            width: 90px;
+            height: 90px;
+        }
+
+        .welcome-text-container {
+            position: relative;
+            display: inline-block;
+            padding-right: 80px;
+            /* Adjust space for image */
+            padding-top: 30px !important;
+            padding-bottom: 20px !important;
+        }
+
+        .welcome-wrapper img {
+            position: absolute;
+            right: 40px;
+            /* Adjust the position to move beside text */
+            top: 5% !important;
+            transform: translateY(-50%);
+            /* Centers image vertically */
+            width: 50px !important;
+            /* Adjust image size */
+            height: 50px !important;
+            border-radius: 50%;
+        }
+
+        #welcome-open-icon {
+            position: absolute;
+            right: 15px;
+            top: 30px !important;
+            z-index: 1000;
+            display: block;
+        }
+
+        .my-footer {
+            width: 100%;
+            height: 100%;
+            max-width: 1400px;
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            min-height: 100px;
+            background-color: #00292d;
+            color: #fff;
+            padding-top: 30px;
+            padding-bottom: 20px;
+        }
+
+        .social-media {
+            padding-left: 30px;
+        }
+
+
+    }
+
+    @media (min-width: 1025px) {
+        .iss-connect-community {
+            max-width: none !important;
+            /* allow full width */
+            width: 100% !important;
+        }
+    }
+
+
+    /************************************** Tablet Query*****************************************/
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .iss-connect-card {
+            width: 100%;
+            height: auto;
+            padding-bottom: 10px;
+            padding-right: 5px;
+        }
+
+        main.custom,
+        .rich-text__container,
+        .section__content,
+        .dashboard-container {
+            display: flex;
+            width: 100vw !important;
+            max-width: none !important;
+            margin: 0 auto;
+            padding: 0 !important;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        .dashboard-container {
+            margin-top: -40px !important;
+            margin-left: 19px !important;
+        }
+
+        .courses-container {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 10px;
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 190px !important;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .dashboard-container {
+            position: relative;
+            flex-direction: column;
+            height: 100vh;
+            width: 100% !important;
+            max-width: 100vw;
+            margin: 0 auto;
+            padding: 0 !important;
+            overflow-x: hidden;
+        }
+
+        .leftSide {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: #fff;
+            z-index: 1000;
+            padding-right: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .leftSide.open {
+            display: block;
+        }
+
+        .welcome-user-container {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            background-color: #fff !important;
+            padding-top: 10px;
+            padding-bottom: 20px;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            position: relative !important;
+            margin-top: 30px;
+        }
+
+        .welcome-text-container {
+            position: relative;
+            display: inline-block;
+            padding-right: 80px;
+            /* Adjust space for image */
+            padding-top: 40px !important;
+            padding-bottom: 20px !important;
+        }
+
+        .welcome-wrapper img {
+            position: absolute;
+            right: 40px;
+            /* Adjust the position to move beside text */
+            top: 10% !important;
+            transform: translateY(-50%);
+            /* Centers image vertically */
+            width: 50px !important;
+            /* Adjust image size */
+            height: 50px !important;
+            border-radius: 50%;
+        }
+
+        .spacer {
+            max-width: 300px;
+            overflow: hidden !important;
+        }
+
+        .welcome-text-container p {
+            font-size: 18px;
+        }
+
+        .welcome-text-container span {
+            font-size: 18px;
+            padding-right: 50px !important;
+        }
+
+        .welcome-img-icon {
+            position: absolute;
+            top: 15;
+            left: 70;
+            z-index: 1000px;
+        }
+
+        .welcome-img-icon img {
+            width: 50px !important;
+            height: 50px !important;
+            clip-path: circle(50%) !important;
+            margin-left: -30px !important;
+        }
+
+        #welcome-open-icon {
+            position: absolute;
+            right: 15px;
+            top: 30px !important;
+            z-index: 1000;
+            display: block;
+        }
+
+        #welcome-open-icon img {
+            width: 28px;
+            /* Slightly smaller for mobile optimization */
+            height: 28px;
+        }
+
+        #iss-close {
+            display: block;
+        }
+
+        #iss-close img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .iss-logo-container {
+            max-width: 200px !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .iss-logo-container img {
+            width: 70px;
+            height: 70px;
+        }
+
+        .iss-logo-container p {
+            font-size: 17px !important;
+        }
+
+        .banner-inner-rightCol {
+            width: 100%;
+            margin-top: -90px !important;
+        }
+
+        /* Force alignment for navigation items */
+        .dashboard-icon-course {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            height: 50px !important;
+            gap: 10px !important;
+            padding-left: 20px !important;
+            font-family: 'Inter', sans-serif !important;
+            /* Ensure Thinkific font doesn't override */
+        }
+
+        /* Target text inside the navigation */
+        .dashboard-icon-course p {
+            font-size: 18px !important;
+            line-height: normal !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: left !important;
+            font-weight: 500 !important;
+            white-space: nowrap !important;
+        }
+
+        /* Make sure icons are aligned properly */
+        .dashboard-icon-course img {
+            width: 23px !important;
+            height: 23px !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* Override Thinkific's default styles on parent container */
+        #sideNav-container {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+        }
+
+        /* Ensure locked items have the same height */
+        .locked {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            height: 50px !important;
+            width: 100% !important;
+            opacity: 0.7 !important;
+        }
+
+        .banner-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .banner-content p {
+            font-size: 16px;
+        }
+
+        .banner-image img {
+            width: 150px;
+            height: 170px;
+        }
+
+        .event-person-img {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            margin-right: 20px;
+        }
+
+        .event-person-img img {
+            width: 200px;
+            height: 200px;
+        }
+
+        .settings-container {
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            padding-bottom: 20px;
+            background-color: #ffffff;
+            margin-left: 20px;
+            margin-top: 12px;
+            margin-bottom: 130px;
+            border-radius: 15px;
+            box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .banner-inner-leftCol {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .my-courses {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .courses-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .course-card {
+            width: 90%;
+            height: auto;
+        }
+
+        /*RightSide CSS*/
+        .rightSide {
+            width: 100% !important;
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+
+        }
+
+        .leaderborad-todaytask-wrapper {
+            flex-direction: column;
+        }
+
+        .leaderboard-wrapper {
+            width: 100%;
+            margin-top: -2px;
+        }
+
+        .leaderboard-hor-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .leaderboard-hor-wrapper-child-1,
+        .leaderboard-hor-wrapper-child-2,
+        .leaderboard-hor-wrapper-child-3 {
+            display: flex;
+            flex-direction: column;
+            /* Stack image and text */
+            align-items: center;
+            justify-content: flex-end;
+            max-width: 95px;
+            min-height: auto;
+            /* Adjust height to prevent text overlap */
+            background-color: transparent;
+            position: relative;
+            margin-top: 20px;
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        .leaderboard-hor-wrapper-child-1 {
+            background-color: #06c168;
+            border-radius: 100%;
+        }
+
+        .leaderboard-hor-wrapper-child-2 {
+            background-color: #d9d9d9;
+            border-radius: 100%;
+        }
+
+        .leaderboard-hor-wrapper-child-3 {
+            background-color: #d0c30c;
+            border-radius: 100%;
+        }
+
+        .leaderboard-hor-wrapper-child-1 img,
+        .leaderboard-hor-wrapper-child-2 img,
+        .leaderboard-hor-wrapper-child-3 img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .leaderboard-position {
+            position: absolute;
+            bottom: -32px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            color: black;
+        }
+
+        .vertical-leaderboard-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .vertical-leaderboard-content p {
+            font-size: 15px;
+        }
+
+        .vertical-leaderboard-content img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .order-position-wrapper {
+            margin: 20px;
+            margin-top: 50px;
+            padding-bottom: 30px;
+        }
+
+
+        .todaytask-wrapper {
+            margin-top: -25px;
+            width: 100%;
+        }
+
+        .event-person-img img {
+            width: 90px;
+            height: 90px;
+        }
+
+        .comment-child-wrapper {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 15px;
+            height: 100px;
+            background-color: #fff;
+        }
+
+        .comment-inner-child-wrapper p {
+            padding-top: 10px;
+        }
+
+
+    }
+</style>
+<div id="loading-spinner">
+    <div class="spinner"><img
+            src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2024/12/ISS_Logo_png.png"
+            alt="ISS Logo" class="spinner-logo fr-fil fr-dib fr-draggable"></div>
+</div>
+
+<!-- Dashboard Container -->
+<div class="dashboard-container">
+    <!--LeftSide Column-->
+     <div class="leftSide">
+        <div class="leftSide-inner-wrapper">
+            <div class="img-container">
+                <a href="https://courses.instituteofsustainabilitystudies.com/pages/student-dashboard-test"
+                    class="iss-logo-link">
+                    <div class="iss-logo-container">
+                        <img src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2024/12/ISS_Logo_png.png"
+                            alt="iss-logo" class="fr-fil fr-dib fr-draggable">
+                        <p>
+                            Institute of<br>Sustainability Studies
+                        </p>
+                    </div>
+                </a>
+
+                <div id="iss-close"><img
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/24202902/close-icon-green.png"
+                        alt="iss-logo" class="fr-fic fr-dii fr-draggable"></div>
+            </div>
+            <a href="https://courses.instituteofsustainabilitystudies.com/pages/student-dashboard-test"
+                style="text-decoration: none; color: #000;">
+                <div class="dashboard-icon-container"><img
+                        src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/02/dashboard-icon.png"
+                        alt="iss-logo" class="fr-fil fr-dib fr-draggable">
+
+                    <p>Dashboard</p>
+                </div>
+            </a>
+            <div id="sideNav-container">
+                <div class="locked" id="my-course">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/pages/all-courses"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/02/My-courses-icon.png"
+                            alt="course-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>All Courses</p><span class="lock-icon"><img
+                                src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div>
+
+                <div class="locked" id="short">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/pages/resources"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/short.png"
+                            alt="shorts-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>Resources</p><span class="lock-icon"><img
+                                src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div>
+
+                <div class="locked" id="community">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/communities/Q29tbXVuaXR5LTMxMDQz/"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/02/my-community-icon-1.png"
+                            alt="community-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>My Community</p><span class="lock-icon"><img
+                                src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div>
+
+                <div class="locked" id="certificate">
+                    <a href="https://courses.instituteofsustainabilitystudies.com/pages/my-achievements"
+                        rel="noopener noreferrer" style="text-decoration: none; color: #000;"
+                        class="dashboard-icon-course"><img
+                            src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/certificate.png"
+                            alt="course-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>My Achievements</p><span class="lock-icon"><img
+                                src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/key-lock.png"
+                                alt="my-course icon" class="fr-fil fr-dib fr-draggable"></span> &nbsp;&nbsp;
+                    </a>
+                </div>
+
+                <div id="faq">
+                    <a href="https://instituteofsustainabilitystudies-faq.netlify.app/"
+                        style="text-decoration: none; color: #000;" class="dashboard-icon-course" target="_blank"><img
+                            src="https://instituteofsustainabilitystudies.com/wp-content/uploads/2025/04/faq.png"
+                            alt="faq-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>FAQs</p>
+                    </a>
+                </div>
+
+                <div id="settings">
+                    <a href="#" style="text-decoration: none; color: #000;" class="dashboard-icon-course"><img
+                            src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/settings-icon.png"
+                            alt="settings-icon" class="fr-fil fr-dib fr-draggable">
+
+                        <p>Settings</p>
+                    </a>
+                </div>
+            </div>
+            <div class="settings-container" id="settingsContainer"><img
+					src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/02/close-icon-green.png"
+					id="set-close" alt="iss-logo" class="fr-fil fr-dib fr-draggable">
+				<div class="settings-admin"><img
+						src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/admin.png"
+						alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+						href="https://courses.instituteofsustainabilitystudies.com/manage">Admin</a></div>
+				<div class="settings-dashboard"><img
+						src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/02/dashboard-icon.png"
+						alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+						href="https://courses.instituteofsustainabilitystudies.com/pages/student-homepage">My
+						Dashboard</a></div>
+				<div class="settings-account"><img
+						src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/account.png"
+						alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+						href="https://courses.instituteofsustainabilitystudies.com/pages/user-account">My Account</a>
+				</div>
+				<!-- <div class="settings-support"><img
+                        src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/03/02153335/support.png"
+                        alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+                        href="learning@instituteofsustainabilitystudies.com">Support</a>
+                </div> -->
+				<div class="settings-sign-out"><img
+						src="https://developm589stg.wpenginepowered.com/wp-content/uploads/2025/03/sign-out.gif"
+						alt="course-icon" class="fr-fil fr-dib fr-draggable"> <a
+						href="https://courses.instituteofsustainabilitystudies.com/users/sign_out">Sign Out</a></div>
+			</div>
+            <div class="membership-container">
+
+                <p>Extend Your
+                    <br>Membership Access
+                </p><img
+                    src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/24115302/star-icon-white.png"
+                    alt="star-logo" class="fr-fil fr-dib fr-draggable"> <a
+                    href="https://instituteofsustainabilitystudies.com/complete-your-memebership-sign-up/"
+                    target="_blank">Get Access</a>
+            </div>
+            <div class="side-mobile-spacer"></div>
+        </div>
+    </div>
+    
+    <!--Parent RightSide Column-->
+    <div class="rightSide">
+        <div class="welcome-user-container">
+            <div class="welcome-wrapper">
+                <div class="welcome-text-container"></div>
+                <img id="user-profile-img"
+                    src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/default-avatar.png"
+                    alt="User profile image" class="fr-fil fr-dib fr-draggable">
+            </div>
+            <div id="welcome-open-icon"><img id="open"
+                    src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/26142544/icons8-hamburger-menu-150.png"
+                    alt="open-menu" class="fr-fil fr-dib fr-draggable"></div>
+        </div>
+        <!-- Major Right Wrapper -->
+        <title>Dashboard Banner</title>
+        <div class="banner-container">
+            <div class="banner-inner-leftCol">
+                <!-- <div class="left-banner">
+                    <div class="banner-content">
+
+                        <p>Explore the wide range of ISS courses available for your next step ⭐⭐⭐⭐⭐</p><p
+                            class="enroll-btns">If you need support in selecting the right course, the ISS Support Team is here to assist you</p>
+                    </div>
+                    <div class="banner-image"><img
+                            src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/02/25132322/banner-image.png"
+                            alt="Man holding laptop" class="fr-fil fr-dib fr-draggable"></div>
+                </div> -->
+                <section class="my-courses">
+                    <div class="filter-container">
+                        <span class="filter-label">Filter By:</span>
+
+                        <div class="filter-grid">
+                            <button class="filter-btn" data-filter="Whitepaper">Whitepapers</button>
+                            <button class="filter-btn" data-filter="Template">Template & Tools</button>
+                            <!-- <button class="filter-btn" data-filter="Masterclass">Recorded Masterclass</button> -->
+                            <button class="filter-btn" data-filter="Articles">Articles & Guide</button>
+                            <!-- <button class="filter-btn" data-filter="Downloads">Downloads</button> -->
+                        </div>
+                    </div>
+
+
+                    <p>My Resources</p>
+                    <div class="courses-container">
+                        <br>
+                    </div>
+                    <div class="no-data-container">
+                        <br>
+                    </div>
+                    <div class="no-data-container">
+                        <br>
+                    </div>
+
+                    <!-- Pagination Controls -->
+                    <div class="pagination">
+                        <button id="prevPage" disabled>Previous</button>
+                        <span id="pageInfos"></span>
+                        <button id="nextPage">Next</button>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="my-footer">
+    <div class="links">
+        <ul>
+            <li><a href="https://courses.instituteofsustainabilitystudies.com/pages/student-homepage">Home</a></li>
+            <li><a href="https://courses.instituteofsustainabilitystudies.com/pages/discover">Discover</a></li>
+        </ul>
+        <p>© Copyright Institute of Sustainability Studies 2025</p>
+    </div>
+    <div class="social-media">
+        <a href="https://www.facebook.com/instituteofsustainabilitystudies/" target="_blank">
+            <img src="https://res.cloudinary.com/dtb2ttksq/image/upload/v1750515966/facebook_xelc6d.png" alt="fb" />
+        </a>
+        <a href="https://www.linkedin.com/school/institute-of-sustainability-studies/" target="_blank">
+            <img src="https://res.cloudinary.com/dtb2ttksq/image/upload/v1750516326/linkedin_r09fxr.png"
+                alt="linkedln" />
+        </a>
+        <a href="https://www.instagram.com/inst.sustainabilitystudies/" target="_blank">
+            <img src="https://res.cloudinary.com/dtb2ttksq/image/upload/v1750516325/instagram_dro7xc.png"
+                alt="instagram" />
+        </a>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div id="lockedModal" class="modal">
+    <div class="modal-content"><span class="close">&times;</span>
+        <div class="modal-header"><img
+                src="https://cdn.instituteofsustainabilitystudies.com/wp-content/uploads/2025/01/25014228/key-icon.webp"
+                alt="Lock Icon" class="modal-lock-icon fr-fic fr-dib fr-draggable">
+
+            <h2>Unlock exclusive learning features by enrolling in ISS courses:</h2>
+        </div>
+
+        <ul class="modal-features">
+            <li><span style="color: #000; font-size: 1.2em; font-weight: bold;">➣</span> Stay up to date with the latest
+                course content</li>
+            <li><span style="color: #000; font-size: 1.2em; font-weight: bold;">➣</span> Join expert-led live
+                masterclasses and webinars</li>
+            <li><span style="color: #000; font-size: 1.2em; font-weight: bold;">➣</span> Connect with like-minded
+                sustainability professionals through our community channel</li>
+        </ul>
+        <button class="modal-enroll-button">&nbsp;<a
+                href="https://instituteofsustainabilitystudies.com/sustainability-courses/diploma-in-business-sustainability">&nbsp;Enroll
+                Now&nbsp;</a>&nbsp;</button>
+    </div>
+</div>
+
+
+<!-- <script>
+/* =====================================================================================
+   RESOURCES.HTML SCRIPT (FULL)
+   - Default filter: Whitepapers (no override flash)
+   - Keeps handleGridLocking (FULL original if/else flow)
+   - Keeps Masterclass bundle fetch for "Recorded Masterclass" button
+   - No spinner flash: uses delayed spinner (only shows if >300ms)
+   - Caches course details + bundle fetch results
+   - ✅ Articles & Guide:
+        - Show ONLY the "Articles & Guide" course when clicked
+        - CTA button: text = "View Articles", link = Insights URL
+        - Progress pill (was "Start") becomes "Articles & Guides" for 0% when Articles filter active
+   - ✅ Hide progress bar when Articles filter active
+   - ✅ Template & Tools:
+        - RESTORED to default behaviour (original Thinkific URL, progress bar, normal CTA)
+===================================================================================== */
+
+/******************* Adjust Thinkific CSS to Fit Custom Css *****************************/
+document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+  if (link.href.includes('thinkific.com')) link.remove();
+});
+/******************* End *****************************/
+
+/* ============== Small DOM Helpers ============== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+/* ================================
+   ✅ Articles & Guide CTA Override
+   (matches your HTML: data-filter="Articles")
+================================ */
+const ARTICLES_FILTER_VALUE = "Articles"; // must match button data-filter
+const INSIGHTS_URL = "http://instituteofsustainabilitystudies.com/insights/";
+const ARTICLES_CTA_TEXT = "View Articles";
+const ARTICLES_PROGRESS_TEXT = "Articles & Guides"; // replaces "Start" pill text in this filter
+
+/* ================================
+   ✅ Template & Tools
+   RESTORED: no CTA override, no progress override, no progress-bar hiding
+================================ */
+const TEMPLATE_FILTER_VALUE = "Template"; // must match button data-filter
+
+/* ============== Spinner (delayed to prevent flash) ============== */
+let spinnerTimer = null;
+function showSpinnerDelayed(ms = 300) {
+  const spinner = document.getElementById("loading-spinner");
+  if (!spinner) return;
+  clearTimeout(spinnerTimer);
+  spinnerTimer = setTimeout(() => {
+    spinner.style.display = "flex";
+  }, ms);
+}
+function hideSpinnerNow() {
+  const spinner = document.getElementById("loading-spinner");
+  if (!spinner) return;
+  clearTimeout(spinnerTimer);
+  spinner.style.display = "none";
+}
+
+/* ============== Nav Active (optional) ============== */
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPath = window.location.pathname;
+  const pathToButtonMap = {
+    "/pages/enrolled-courses": "my-course",
+    "/pages/student-homepage": "dashboard"
+  };
+  $$(".dashboard-icon-container, .dashboard-icon-course").forEach(el => el.classList.remove("active"));
+  Object.entries(pathToButtonMap).forEach(([path, id]) => {
+    if (currentPath.includes(path)) {
+      const button =
+        $(`#${id} .dashboard-icon-course`) ||
+        $(`#${id} .dashboard-icon-container`);
+      if (button) {
+        button.classList.add("active");
+        button.style.marginTop = "15px";
+        button.style.marginBottom = "15px";
+      }
+    }
+  });
+});
+
+/******************* Show and Hide Mobile View LeftSide Nav *****************************/
+const leftMobileSideNav = document.querySelector(".leftSide");
+const mobileCloseIcon = document.getElementById("iss-close");
+const openMobileIcon = document.getElementById("welcome-open-icon");
+
+const showMobileNav = () => leftMobileSideNav && leftMobileSideNav.classList.add("open");
+const hideMobileNav = () => leftMobileSideNav && leftMobileSideNav.classList.remove("open");
+
+if (openMobileIcon) openMobileIcon.addEventListener("click", showMobileNav);
+if (mobileCloseIcon) mobileCloseIcon.addEventListener("click", hideMobileNav);
+/******************* END Show and Hide Mobile View LeftSide Nav *****************************/
+
+/******************* Show and Hide Settings Menu Dropdown *****************************/
+const getSettingsEle = document.getElementById("settings");
+const getSubSettingsEle = document.querySelector(".settings-container");
+const getSetCloseIcon = document.getElementById("set-close");
+
+if (getSubSettingsEle) getSubSettingsEle.style.display = "none";
+
+if (getSettingsEle) {
+  getSettingsEle.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (getSubSettingsEle) getSubSettingsEle.style.display = "block";
+  });
+}
+if (getSetCloseIcon) {
+  getSetCloseIcon.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (getSubSettingsEle) getSubSettingsEle.style.display = "none";
+  });
+}
+/******************* END Show and Hide Settings Menu Dropdown *****************************/
+
+/******************* User Profile Fetch *****************************/
+const API_USER_URL = "https://nexus-sys.netlify.app/.netlify/functions/thinkificUser";
+async function fetchUser(userId) {
+  try {
+    const res = await fetch(`${API_USER_URL}?userId=${userId}`);
+    if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+    const user = await res.json();
+
+    const img = document.getElementById("user-profile-img");
+    if (img) {
+      img.src = (user && user.avatar_url)
+        ? user.avatar_url
+        : "https://res.cloudinary.com/dtb2ttksq/image/upload/v1746312476/Default_pfp_yyttn7.jpg";
+    }
+
+    const welcome = document.querySelector(".welcome-text-container");
+    if (welcome) {
+      const first = user?.first_name || "";
+      welcome.innerHTML = `
+        <p>Welcome back, <span id="userName">${first}</span></p>
+        <span>Your journey to sustainable leadership starts here — let’s get learning.</span>
+      `;
+    }
+
+    // Admin links
+    const getAdminEle = document.querySelector(".settings-admin");
+    const getAccountEle = document.querySelector(".settings-account");
+    const isAdmin = !!(user?.email && user.email.includes("@instituteofsustainabilitystudies.com"));
+    if (getAdminEle) getAdminEle.style.display = isAdmin ? "block" : "none";
+    if (getAccountEle) getAccountEle.style.display = isAdmin ? "block" : "none";
+
+    // Community banners (if present)
+    const getEncircEle = document.querySelector(".encirc-id");
+    const getIssEle = document.querySelector(".iss-id");
+    const getFurthrEle = document.querySelector(".furthr-id");
+
+    if (user?.email?.includes("@furthr.com")) {
+      if (getFurthrEle) getFurthrEle.style.display = "block";
+    } else if (user?.email?.includes("@encirc.com")) {
+      if (getEncircEle) getEncircEle.style.display = "block";
+    } else {
+      if (getIssEle) getIssEle.style.display = "block";
+    }
+
+    return user;
+  } catch (err) {
+    console.error("Error fetching user:", err);
+    return null;
+  }
+}
+
+/* ================================
+   COURSES + FILTERS + PAGINATION
+================================ */
+const API_URL = "https://nexus-sys.netlify.app/.netlify/functions";
+const SERVERLESS_FUNCTION_URL = "https://nexus-sys.netlify.app/.netlify/functions/getEnrollments";
+
+let enrolledCourses = [];
+let allCourses = [];
+let currentPage = 1;
+const coursesPerPage = 6;
+
+let CURRENT_USER_ID = null;
+let userExpiryDate = null;
+
+const COURSE_DETAILS_CACHE = new Map();
+
+/* Normalize helper */
+function normalizeText(val) {
+  return (val || "").toString().trim().toLowerCase();
+}
+
+/* Cache course detail fetch */
+async function getCourseDetails(courseId) {
+  try {
+    if (!courseId) return "";
+    const key = String(courseId);
+    if (COURSE_DETAILS_CACHE.has(key)) return COURSE_DETAILS_CACHE.get(key);
+
+    const response = await fetch(`${API_URL}/getCourse?course_id=${courseId}`);
+    const courseData = await response.json();
+
+    COURSE_DETAILS_CACHE.set(key, courseData || "");
+    return courseData || "";
+  } catch (error) {
+    console.error(`Error fetching course details for ID: ${courseId}`, error);
+    const key = String(courseId || "");
+    if (key) COURSE_DETAILS_CACHE.set(key, "");
+    return "";
+  }
+}
+
+function updateProgressBars() {
+  $$(".progress-bar").forEach(bar => {
+    const progress = bar.getAttribute("data-progress");
+    if (progress) bar.style.width = progress + "%";
+  });
+}
+
+/* Exclusions */
+const excludeCourses = [
+  "Preview - ISS Online Platform",
+  "Certificate in Business Sustainability - Free Course",
+  "Diploma in Business Sustainability | User Testing",
+  "ISS Events"
+];
+
+/* ================================
+   BUNDLE FETCH: Masterclass (kept)
+================================ */
+let MASTERCLASS_BUNDLE_COURSES = [];
+let MASTERCLASS_FETCH_PROMISE = null;
+
+async function fetchMasterclassBundleCourses(userId) {
+  try {
+    const res = await fetch("https://nexus-sys.netlify.app/.netlify/functions/getBundleMasterclass", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        bundleId: "326302",
+        userId: userId,
+        userExpiry: userExpiryDate
+      })
+    });
+
+    const data = await res.json();
+
+    const courses = Array.isArray(data.bundleCoursesForDisplay)
+      ? data.bundleCoursesForDisplay
+      : [];
+
+    const formattedCourses = courses.map(course => ({
+      id: course.id,
+      name: course.name,
+      slug: course.slug,
+      percentage_completed: course.percentage_completed || 0,
+      course_card_image_url: course.course_card_image_url || ""
+    }));
+
+    return formattedCourses;
+  } catch (err) {
+    console.error("🔥 MASTERCLASS FETCH ERROR:", err);
+    return [];
+  }
+}
+
+/* Match bundle list to enrollments (by id OR name) */
+function matchBundleToEnrollments(bundleCoursesFormatted) {
+  const bundleIds = new Set((bundleCoursesFormatted || []).map(c => String(c.id)));
+  const bundleNames = new Set((bundleCoursesFormatted || []).map(c => normalizeText(c.name)));
+
+  return (Array.isArray(enrolledCourses) ? enrolledCourses : []).filter(enrollment => {
+    const enrolledId = enrollment.course_id != null ? String(enrollment.course_id) : "";
+    const enrolledName = normalizeText(enrollment.course_name);
+    return bundleIds.has(enrolledId) || bundleNames.has(enrolledName);
+  });
+}
+
+/* ================================
+   FILTERING
+================================ */
+let activeFilter = "Whitepaper"; // ✅ default
+
+function getFilteredEnrollments() {
+  if (!Array.isArray(enrolledCourses)) return [];
+
+  if (activeFilter === "Whitepaper") {
+    return enrolledCourses.filter(course => normalizeText(course.course_name).includes("whitepaper-demo"));
+  }
+
+  if (activeFilter === "Masterclass") {
+    return enrolledCourses.filter(course => normalizeText(course.course_name).includes("masterclass"));
+  }
+
+  if (activeFilter === ARTICLES_FILTER_VALUE) {
+    return enrolledCourses.filter(course => normalizeText(course.course_name).includes("articles & guide"));
+  }
+
+  // Template & Tools (RESTORED: just filtering, no special rendering)
+  if (activeFilter === TEMPLATE_FILTER_VALUE) {
+    return enrolledCourses.filter(course => normalizeText(course.course_name).includes("template"));
+  }
+
+  // Downloads
+  if (activeFilter === "Downloads") {
+    return enrolledCourses.filter(course => normalizeText(course.course_name).includes("download"));
+  }
+
+  return enrolledCourses;
+}
+
+/* ================================
+   RENDER
+================================ */
+function renderPagination() {
+  const prevPage = document.getElementById("prevPage");
+  const nextPage = document.getElementById("nextPage");
+  const pageInfos = document.getElementById("pageInfos");
+
+  if (!prevPage || !nextPage) return;
+
+  const totalPages = Math.max(1, Math.ceil(allCourses.length / coursesPerPage));
+
+  prevPage.disabled = currentPage <= 1;
+  nextPage.disabled = currentPage >= totalPages;
+  if (pageInfos) pageInfos.textContent = `Page ${currentPage} of ${totalPages}`;
+
+  prevPage.onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      displayCourses();
+      renderPagination();
+    }
+  };
+
+  nextPage.onclick = () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      displayCourses();
+      renderPagination();
+    }
+  };
+}
+
+function getEmptyStateMessage() {
+  if (activeFilter === "Whitepaper") return "You don’t have any Whitepapers available yet.";
+  if (activeFilter === "Masterclass") return "No Recorded Masterclass found in your enrollments.";
+  if (activeFilter === ARTICLES_FILTER_VALUE) return "No Articles & Guides available yet.";
+  if (activeFilter === TEMPLATE_FILTER_VALUE) return "No Templates & Tools available yet.";
+  return "No resources found for this filter.";
+}
+
+async function updateCourses(courses) {
+  allCourses = (Array.isArray(courses) ? courses : []).filter(course => {
+    if (!course) return false;
+    if (excludeCourses.includes(course.course_name)) return false;
+    return true;
+  });
+
+  currentPage = 1;
+  await displayCourses();
+  renderPagination();
+}
+
+async function displayCourses() {
+  const start = (currentPage - 1) * coursesPerPage;
+  const end = start + coursesPerPage;
+  const paginatedCourses = allCourses.slice(start, end);
+
+  const container = document.querySelector(".courses-container");
+  const noData = document.querySelector(".no-data-container");
+  if (!container) return;
+
+  if (paginatedCourses.length === 0) {
+    container.innerHTML = "";
+    if (noData) {
+      noData.innerHTML = `<div class="no-data"><p>${getEmptyStateMessage()}</p></div>`;
+    }
+    return;
+  }
+
+  if (noData) noData.innerHTML = "";
+
+  const cards = await Promise.all(paginatedCourses.map(async (course) => {
+    const progress = Math.round(parseFloat(course.percentage_completed || 0) * 100);
+    const courseDetails = await getCourseDetails(course.course_id);
+
+    const imageUrl = courseDetails?.course_card_image_url
+      ? courseDetails.course_card_image_url
+      : "https://via.placeholder.com/800x400?text=Resource";
+
+    const slug = courseDetails?.slug ? courseDetails.slug : "";
+
+    const isArticles = activeFilter === ARTICLES_FILTER_VALUE;
+
+    // ✅ Progress pill text (ONLY Articles override at 0%)
+    const progressText =
+      progress >= 100
+        ? "Completed"
+        : progress > 0
+        ? `In Progress ${progress}%`
+        : isArticles
+        ? ARTICLES_PROGRESS_TEXT
+        : "Start Course";
+
+    // ✅ CTA override (ONLY Articles)
+    const ctaHref = isArticles
+      ? INSIGHTS_URL
+      : `https://courses.instituteofsustainabilitystudies.com/courses/take/${slug}`;
+
+    const ctaText = isArticles
+      ? ARTICLES_CTA_TEXT
+      : (progress >= 100 ? "Completed" : progress > 0 ? "Continue" : "Start Course");
+
+    /* ✅ Hide progress bar ONLY when Articles filter is active */
+    const progressBarMarkup = (isArticles)
+      ? ""
+      : `
+        <div class="progress-container">
+          <div class="progress-bar" data-progress="${progress}"></div>
+        </div>
+      `;
+
+    return `
+      <div class="course-card">
+        <img src="${imageUrl}" alt="${course.course_name}">
+        <div class="progress-text">${progressText}</div>
+        <h3>${course.course_name}</h3>
+        ${progressBarMarkup}
+        <a href="${ctaHref}" class="continue-btn" ${isArticles ? `target="_blank" rel="noopener"` : ""}>
+          ${ctaText}
+        </a>
+      </div>
+    `;
+  }));
+
+  container.innerHTML = cards.join("");
+  updateProgressBars();
+}
+
+/* ================================
+   FILTER BUTTON UI
+================================ */
+function setActiveButton(filter) {
+  $$(".filter-btn").forEach(b => b.classList.remove("active"));
+  const btn = $(`.filter-btn[data-filter="${filter}"]`);
+  if (btn) btn.classList.add("active");
+}
+
+/* ================================
+   FILTER CLICK LOGIC
+================================ */
+async function onFilterClick(filter) {
+  activeFilter = filter;
+
+  // Whitepapers
+  if (filter === "Whitepaper") {
+    const list = enrolledCourses.filter(course => normalizeText(course.course_name).includes("whitepaper-demo"));
+    await updateCourses(list);
+    return;
+  }
+
+  // Recorded Masterclass (bundle fetch)
+  if (filter === "Masterclass") {
+    if (!CURRENT_USER_ID) {
+      await updateCourses([]);
+      return;
+    }
+
+    if (!MASTERCLASS_FETCH_PROMISE) {
+      MASTERCLASS_FETCH_PROMISE = fetchMasterclassBundleCourses(CURRENT_USER_ID)
+        .then(list => {
+          MASTERCLASS_BUNDLE_COURSES = Array.isArray(list) ? list : [];
+          return MASTERCLASS_BUNDLE_COURSES;
+        })
+        .catch(() => {
+          MASTERCLASS_BUNDLE_COURSES = [];
+          return [];
+        });
+    }
+
+    await MASTERCLASS_FETCH_PROMISE;
+
+    const masterclassEnrolled = matchBundleToEnrollments(MASTERCLASS_BUNDLE_COURSES);
+    await updateCourses(masterclassEnrolled);
+    return;
+  }
+
+  // Articles & Guide
+  if (filter === ARTICLES_FILTER_VALUE) {
+    const list = enrolledCourses.filter(course => normalizeText(course.course_name).includes("articles & guide"));
+    await updateCourses(list);
+    return;
+  }
+
+  // ✅ Template & Tools (RESTORED: normal rendering)
+  if (filter === TEMPLATE_FILTER_VALUE) {
+    const list = enrolledCourses.filter(course =>
+      normalizeText(course.course_name).includes("template")
+    );
+    await updateCourses(list);
+    return;
+  }
+
+  // Default fallback
+  const filtered = getFilteredEnrollments();
+  await updateCourses(filtered);
+}
+
+/* Bind filter buttons (delayed spinner prevents flash) */
+$$(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const filter = btn.dataset.filter;
+    setActiveButton(filter);
+
+    showSpinnerDelayed(100);
+
+    try {
+      await onFilterClick(filter);
+    } finally {
+      hideSpinnerNow();
+    }
+  });
+});
+
+/* ================================
+   MODAL (lock icons)
+================================ */
+$$(".lock-icon").forEach((icon) => {
+  icon.addEventListener("click", (event) => {
+    event.stopPropagation();
+    event.preventDefault();
+    const modal = document.getElementById("lockedModal");
+    if (modal) modal.style.display = "block";
+  });
+});
+const closeBtn = document.querySelector(".close");
+if (closeBtn) {
+  closeBtn.addEventListener("click", () => {
+    const m = document.getElementById("lockedModal");
+    if (m) m.style.display = "none";
+  });
+}
+
+/* ================================
+   USERID WAITERS
+================================ */
+function waitForUserId(callback) {
+  const interval = setInterval(() => {
+    if (typeof userId !== "undefined") {
+      clearInterval(interval);
+      callback(userId);
+    }
+  }, 100);
+}
+
+/* ================================
+   ENROLLMENTS FETCH
+================================ */
+async function fetchEnrollments(userId) {
+  try {
+    const response = await fetch(`${SERVERLESS_FUNCTION_URL}?userId=${userId}`);
+    if (!response.ok) {
+      console.error(`API Error: ${response.status}`);
+      return [];
+    }
+
+    const data = await response.json();
+
+    // userExpiryDate: soonest upcoming non-expired date (best guess)
+    try {
+      const today = new Date();
+      const dates = (data.items || [])
+        .map(i => i && i.expired_date ? new Date(i.expired_date) : null)
+        .filter(d => d && !isNaN(d.getTime()) && d >= today);
+      dates.sort((a, b) => a.getTime() - b.getTime());
+      userExpiryDate = dates.length ? dates[0].toISOString() : null;
+    } catch (e) {
+      userExpiryDate = null;
+    }
+
+    // Extend membership banner logic
+    const membershipContainer = document.querySelector(".membership-container");
+    const isExpiringSoon = (data.items || []).some(course => {
+      if (!course.expired && course.expired_date && !isNaN(Date.parse(course.expired_date))) {
+        const expiryDate = new Date(course.expired_date);
+        const today = new Date();
+        const twoMonthsFromNow = new Date();
+        twoMonthsFromNow.setMonth(today.getMonth() + 2);
+        return expiryDate <= twoMonthsFromNow && expiryDate >= today;
+      }
+      return false;
+    });
+    if (membershipContainer) membershipContainer.style.display = isExpiringSoon ? "flex" : "none";
+
+    return Array.isArray(data.items) ? data.items : [];
+  } catch (error) {
+    console.error("Error fetching enrollments:", error);
+    return [];
+  }
+}
+
+/* =====================================================================================
+   ✅ handleGridLocking (FULL / ORIGINAL if-else flow kept)
+===================================================================================== */
+async function handleGridLocking(userId) {
+  const enrollments = await fetchEnrollments(userId);
+  enrolledCourses = Array.isArray(enrollments) ? enrollments : [];
+
+  if (!Array.isArray(enrollments)) {
+    console.error("Unexpected API Response: Expected an array but got:", enrollments);
+    return;
+  }
+
+  const nonPaidCourses = [
+    "Preview - ISS Online Platform",
+    "Certificate in Business Sustainability - Free Course",
+    "Diploma in Business Sustainability | User Testing",
+    "ISS Events",
+    "AI for Sustainable Business Growth",
+    "Understanding the Basics of Carbon Footprinting",
+    "Decarbonisation: Achieving Net Zero"
+  ];
+
+  const shortCoursesListLocal = [
+    "ESG Foundations",
+    "Sustainability Strategy and Development",
+    "Carbon & Climate Action",
+    "Circular Economy and Sustainable Products: Foundations",
+    "Waste Management",
+    "Water Management",
+    "Transportation and Business Travel",
+    "Social Impacts and DEI",
+    "Biodiversity Foundations",
+    "Foundations of Sustainable Finance",
+    "Foundations of ESG Reporting",
+    "Foundations of Sustainable Operations",
+    "Understanding Sustainable Supply Chains",
+    "Basics of Green Marketing and Communication",
+    "ESG for Sales Teams",
+    "ROI of Sustainability",
+    "Corporate Culture and Sustainability Performance",
+    "Understanding the Basics of Carbon Footprinting",
+    "Carbon Footprinting and Scope 3 Emissions Deep Dive",
+    "Foundations of Circular Economy"
+  ];
+
+  const activePaidCourses = enrollments
+    .filter((paidCourse) =>
+      !nonPaidCourses.includes(paidCourse.course_name) &&
+      paidCourse.expired === false &&
+      !shortCoursesListLocal.includes(paidCourse.course_name)
+    )
+    .map((enrollment) => enrollment.course_name);
+
+  const freeCourses = enrollments
+    .filter((course) =>
+      nonPaidCourses.includes(course.course_name) &&
+      !shortCoursesListLocal.includes(course.course_name) &&
+      course.course_name !== "ISS Events" &&
+      course.expired !== true
+    )
+    .map((enrollment) => enrollment.course_name);
+
+  const shortCourses = enrollments
+    .filter((course) =>
+      shortCoursesListLocal.includes(course.course_name) &&
+      course.expired !== true
+    )
+    .map((enrollment) => enrollment.course_name);
+
+  const liveEvents = enrollments
+    .filter((course) => course.course_name === "ISS Events" && course.expired !== true)
+    .map((enrollment) => enrollment.course_name);
+
+  const expiredCourses = enrollments
+    .filter((course) => course.expired === true)
+    .map((enrollment) => enrollment.course_name);
+
+  // Reroute the Event page Link
+  const liveEventsName = enrollments
+    .filter((course) => course.course_name === "ISS Events" && course.expired !== true)
+    .map((enrollment) => enrollment)[0];
+
+  const getEvents = document.getElementById("event");
+  if (getEvents) {
+    const eventLink = getEvents.querySelector("a");
+    if (eventLink) {
+      if (liveEventsName && liveEventsName.course_name === "ISS Events") {
+        eventLink.href = "https://courses.instituteofsustainabilitystudies.com/courses/take/ISS-Events";
+      } else {
+        eventLink.href = "https://courses.instituteofsustainabilitystudies.com/pages/live-events";
+      }
+    }
+  }
+
+  // DOM Elements
+  const myCourseGrid = document.getElementById("my-course");
+  const certGrid = document.getElementById("certificate");
+  const commGrid = document.getElementById("community");
+  const eventGrid = document.getElementById("event");
+  const short_courseGrid = document.getElementById("short");
+  const boardGrid = document.getElementById("leaderboard");
+
+  const getLockedIcon = document.querySelectorAll(".lock-icon");
+
+  // ✅ FULL if/else logic kept (same as your original)
+  if (activePaidCourses.length > 0) {
+    if (myCourseGrid) myCourseGrid.classList.remove("locked");
+    if (short_courseGrid) short_courseGrid.classList.remove("locked");
+    if (certGrid) certGrid.classList.remove("locked");
+    if (boardGrid) boardGrid.classList.remove("locked");
+    if (commGrid) commGrid.classList.remove("locked");
+    if (eventGrid) eventGrid.classList.remove("locked");
+
+    getLockedIcon.forEach((key) => {
+      key.style.visibility = "hidden";
+    });
+
+    return;
+
+  } else if (freeCourses.length > 0 && activePaidCourses.length === 0 && shortCourses.length === 0) {
+    if (myCourseGrid) myCourseGrid.classList.remove("locked");
+    if (getLockedIcon[0]) getLockedIcon[0].style.visibility = "hidden";
+
+    $$(".locked a").forEach((link) => {
+      link.removeAttribute("href");
+      link.style.pointerEvents = "none";
+      link.style.cursor = "default";
+    });
+
+    return;
+
+  } else if (liveEvents.length > 0 && activePaidCourses.length === 0 && shortCourses.length === 0) {
+    if (eventGrid) eventGrid.classList.remove("locked");
+    if (getLockedIcon[4]) getLockedIcon[4].style.visibility = "hidden";
+
+    $$(".locked a").forEach((link) => {
+      link.removeAttribute("href");
+      link.style.pointerEvents = "none";
+      link.style.cursor = "default";
+    });
+
+    return;
+
+  } else if (shortCourses.length > 0) {
+    if (short_courseGrid) short_courseGrid.classList.remove("locked");
+    if (certGrid) certGrid.classList.remove("locked");
+    if (eventGrid) eventGrid.classList.remove("locked");
+
+    getLockedIcon.forEach((key) => {
+      key.style.visibility = "hidden";
+    });
+
+    return;
+
+  } else if (expiredCourses.length > 0 && activePaidCourses.length === 0 && freeCourses.length === 0 && shortCourses.length === 0) {
+    if (myCourseGrid) myCourseGrid.classList.add("locked");
+    if (short_courseGrid) short_courseGrid.classList.add("locked");
+    if (eventGrid) eventGrid.classList.add("locked");
+    if (certGrid) certGrid.classList.add("locked");
+    if (boardGrid) boardGrid.classList.add("locked");
+
+    $$(".locked a").forEach(link => {
+      link.removeAttribute("href");
+      link.style.pointerEvents = "none";
+      link.style.cursor = "default";
+    });
+
+  } else {
+    $$(".locked a").forEach(link => {
+      link.removeAttribute("href");
+      link.style.pointerEvents = "none";
+      link.style.cursor = "default";
+    });
+  }
+}
+
+/* ================================
+   INITIAL LOAD
+================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  hideSpinnerNow();
+
+  waitForUserId(async (userId) => {
+    CURRENT_USER_ID = userId;
+
+    // Run both in parallel
+    await Promise.all([
+      fetchUser(userId),
+      handleGridLocking(userId)
+    ]);
+
+    // ✅ Default view = Whitepapers
+    activeFilter = "Whitepaper";
+    setActiveButton("Whitepaper");
+
+    const whitepaperCourses = enrolledCourses.filter(course =>
+      normalizeText(course.course_name).includes("whitepaper-demo")
+    );
+
+    await updateCourses(whitepaperCourses);
+    hideSpinnerNow();
+  });
+});
+</script> -->
+
+
+<script>
+/* =====================================================================================
+   RESOURCES.HTML SCRIPT (FULL)
+   - Default filter: Whitepapers (no override flash)
+   - Keeps handleGridLocking (FULL original if/else flow)
+   - Spinner:
+        ✅ delayed show (prevents flash)
+        ✅ minimum visible time (prevents “too fast” spinner)
+   - Caches course details
+   - ✅ Articles & Guide:
+        - Show ONLY the "Articles & Guide" course when clicked
+        - CTA button: text = "View Articles", link = Insights URL
+        - Progress pill becomes "Articles & Guides" for 0% when Articles filter active
+        - Hide progress bar when Articles filter active
+   - ✅ Template & Tools:
+        - RESTORED to default behaviour (original Thinkific URL, progress bar, normal CTA)
+===================================================================================== */
+
+/******************* Adjust Thinkific CSS to Fit Custom Css *****************************/
+document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+  if (link.href.includes('thinkific.com')) link.remove();
+});
+/******************* End *****************************/
+
+/* ============== Small DOM Helpers ============== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+/* ================================
+   ✅ Articles & Guide CTA Override
+================================ */
+const ARTICLES_FILTER_VALUE = "Articles"; // must match button data-filter
+const INSIGHTS_URL = "http://instituteofsustainabilitystudies.com/insights/";
+const ARTICLES_CTA_TEXT = "View Articles";
+const ARTICLES_PROGRESS_TEXT = "Articles & Guides";
+
+/* ================================
+   ✅ Template & Tools (RESTORED)
+================================ */
+const TEMPLATE_FILTER_VALUE = "Template"; // must match button data-filter
+
+/* =========================================================
+   ✅ Spinner: delayed show + minimum visible time
+========================================================= */
+let spinnerTimer = null;
+let spinnerStartTime = null;
+
+const SHOW_DELAY_MS = 250;            // 👈 delay before spinner appears
+const MIN_SPINNER_VISIBLE_MS = 900;   // 👈 once shown, keep visible at least this long
+
+function showSpinnerDelayed(ms = SHOW_DELAY_MS) {
+  const spinner = document.getElementById("loading-spinner");
+  if (!spinner) return;
+
+  clearTimeout(spinnerTimer);
+  spinnerStartTime = null;
+
+  spinnerTimer = setTimeout(() => {
+    spinnerStartTime = Date.now();
+    spinner.style.display = "flex";
+  }, ms);
+}
+
+function hideSpinnerNow() {
+  const spinner = document.getElementById("loading-spinner");
+  if (!spinner) return;
+
+  clearTimeout(spinnerTimer);
+
+  // spinner never actually showed (still waiting on delay)
+  if (!spinnerStartTime) {
+    spinner.style.display = "none";
+    return;
+  }
+
+  const elapsed = Date.now() - spinnerStartTime;
+  const remaining = MIN_SPINNER_VISIBLE_MS - elapsed;
+
+  if (remaining > 0) {
+    setTimeout(() => {
+      spinner.style.display = "none";
+      spinnerStartTime = null;
+    }, remaining);
+  } else {
+    spinner.style.display = "none";
+    spinnerStartTime = null;
+  }
+}
+
+/* ============== Nav Active (optional) ============== */
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPath = window.location.pathname;
+  const pathToButtonMap = {
+    "/pages/enrolled-courses": "my-course",
+    "/pages/student-homepage": "dashboard"
+  };
+  $$(".dashboard-icon-container, .dashboard-icon-course").forEach(el => el.classList.remove("active"));
+  Object.entries(pathToButtonMap).forEach(([path, id]) => {
+    if (currentPath.includes(path)) {
+      const button =
+        $(`#${id} .dashboard-icon-course`) ||
+        $(`#${id} .dashboard-icon-container`);
+      if (button) {
+        button.classList.add("active");
+        button.style.marginTop = "15px";
+        button.style.marginBottom = "15px";
+      }
+    }
+  });
+});
+
+/******************* Show and Hide Mobile View LeftSide Nav *****************************/
+const leftMobileSideNav = document.querySelector(".leftSide");
+const mobileCloseIcon = document.getElementById("iss-close");
+const openMobileIcon = document.getElementById("welcome-open-icon");
+
+const showMobileNav = () => leftMobileSideNav && leftMobileSideNav.classList.add("open");
+const hideMobileNav = () => leftMobileSideNav && leftMobileSideNav.classList.remove("open");
+
+if (openMobileIcon) openMobileIcon.addEventListener("click", showMobileNav);
+if (mobileCloseIcon) mobileCloseIcon.addEventListener("click", hideMobileNav);
+/******************* END Show and Hide Mobile View LeftSide Nav *****************************/
+
+/******************* Show and Hide Settings Menu Dropdown *****************************/
+const getSettingsEle = document.getElementById("settings");
+const getSubSettingsEle = document.querySelector(".settings-container");
+const getSetCloseIcon = document.getElementById("set-close");
+
+if (getSubSettingsEle) getSubSettingsEle.style.display = "none";
+
+if (getSettingsEle) {
+  getSettingsEle.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (getSubSettingsEle) getSubSettingsEle.style.display = "block";
+  });
+}
+if (getSetCloseIcon) {
+  getSetCloseIcon.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (getSubSettingsEle) getSubSettingsEle.style.display = "none";
+  });
+}
+/******************* END Show and Hide Settings Menu Dropdown *****************************/
+
+/******************* User Profile Fetch *****************************/
+const API_USER_URL = "https://nexus-sys.netlify.app/.netlify/functions/thinkificUser";
+async function fetchUser(userId) {
+  try {
+    const res = await fetch(`${API_USER_URL}?userId=${userId}`);
+    if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+    const user = await res.json();
+
+    const img = document.getElementById("user-profile-img");
+    if (img) {
+      img.src = (user && user.avatar_url)
+        ? user.avatar_url
+        : "https://res.cloudinary.com/dtb2ttksq/image/upload/v1746312476/Default_pfp_yyttn7.jpg";
+    }
+
+    const welcome = document.querySelector(".welcome-text-container");
+    if (welcome) {
+      const first = user?.first_name || "";
+      welcome.innerHTML = `
+        <p>Welcome back, <span id="userName">${first}</span></p>
+        <span>Your journey to sustainable leadership starts here — let’s get learning.</span>
+      `;
+    }
+
+    const getAdminEle = document.querySelector(".settings-admin");
+    const getAccountEle = document.querySelector(".settings-account");
+    const isAdmin = !!(user?.email && user.email.includes("@instituteofsustainabilitystudies.com"));
+    if (getAdminEle) getAdminEle.style.display = isAdmin ? "block" : "none";
+    if (getAccountEle) getAccountEle.style.display = isAdmin ? "block" : "none";
+
+    const getEncircEle = document.querySelector(".encirc-id");
+    const getIssEle = document.querySelector(".iss-id");
+    const getFurthrEle = document.querySelector(".furthr-id");
+
+    if (user?.email?.includes("@furthr.com")) {
+      if (getFurthrEle) getFurthrEle.style.display = "block";
+    } else if (user?.email?.includes("@encirc.com")) {
+      if (getEncircEle) getEncircEle.style.display = "block";
+    } else {
+      if (getIssEle) getIssEle.style.display = "block";
+    }
+
+    return user;
+  } catch (err) {
+    console.error("Error fetching user:", err);
+    return null;
+  }
+}
+
+/* ================================
+   COURSES + FILTERS + PAGINATION
+================================ */
+const API_URL = "https://nexus-sys.netlify.app/.netlify/functions";
+const SERVERLESS_FUNCTION_URL = "https://nexus-sys.netlify.app/.netlify/functions/getEnrollments";
+
+let enrolledCourses = [];
+let allCourses = [];
+let currentPage = 1;
+const coursesPerPage = 6;
+
+let CURRENT_USER_ID = null;
+let userExpiryDate = null;
+
+const COURSE_DETAILS_CACHE = new Map();
+
+function normalizeText(val) {
+  return (val || "").toString().trim().toLowerCase();
+}
+
+async function getCourseDetails(courseId) {
+  try {
+    if (!courseId) return "";
+    const key = String(courseId);
+    if (COURSE_DETAILS_CACHE.has(key)) return COURSE_DETAILS_CACHE.get(key);
+
+    const response = await fetch(`${API_URL}/getCourse?course_id=${courseId}`);
+    const courseData = await response.json();
+
+    COURSE_DETAILS_CACHE.set(key, courseData || "");
+    return courseData || "";
+  } catch (error) {
+    console.error(`Error fetching course details for ID: ${courseId}`, error);
+    const key = String(courseId || "");
+    if (key) COURSE_DETAILS_CACHE.set(key, "");
+    return "";
+  }
+}
+
+function updateProgressBars() {
+  $$(".progress-bar").forEach(bar => {
+    const progress = bar.getAttribute("data-progress");
+    if (progress) bar.style.width = progress + "%";
+  });
+}
+
+const excludeCourses = [
+  "Preview - ISS Online Platform",
+  "Certificate in Business Sustainability - Free Course",
+  "Diploma in Business Sustainability | User Testing",
+  "ISS Events"
+];
+
+/* ================================
+   FILTERING
+================================ */
+let activeFilter = "Whitepaper";
+
+function getFilteredEnrollments() {
+  if (!Array.isArray(enrolledCourses)) return [];
+
+  if (activeFilter === "Whitepaper") {
+    return enrolledCourses.filter(course => normalizeText(course.course_name).includes("whitepaper-demo"));
+  }
+  if (activeFilter === ARTICLES_FILTER_VALUE) {
+    return enrolledCourses.filter(course => normalizeText(course.course_name).includes("articles & guide"));
+  }
+  if (activeFilter === TEMPLATE_FILTER_VALUE) {
+    return enrolledCourses.filter(course => normalizeText(course.course_name).includes("template"));
+  }
+
+  return enrolledCourses;
+}
+
+/* ================================
+   RENDER
+================================ */
+function renderPagination() {
+  const prevPage = document.getElementById("prevPage");
+  const nextPage = document.getElementById("nextPage");
+  const pageInfos = document.getElementById("pageInfos");
+
+  if (!prevPage || !nextPage) return;
+
+  const totalPages = Math.max(1, Math.ceil(allCourses.length / coursesPerPage));
+
+  prevPage.disabled = currentPage <= 1;
+  nextPage.disabled = currentPage >= totalPages;
+  if (pageInfos) pageInfos.textContent = `Page ${currentPage} of ${totalPages}`;
+
+  prevPage.onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      displayCourses();
+      renderPagination();
+    }
+  };
+
+  nextPage.onclick = () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      displayCourses();
+      renderPagination();
+    }
+  };
+}
+
+function getEmptyStateMessage() {
+  if (activeFilter === "Whitepaper") return "You don’t have any Whitepapers available yet.";
+  if (activeFilter === ARTICLES_FILTER_VALUE) return "No Articles & Guides available yet.";
+  if (activeFilter === TEMPLATE_FILTER_VALUE) return "No Templates & Tools available yet.";
+  return "No resources found for this filter.";
+}
+
+async function updateCourses(courses) {
+  allCourses = (Array.isArray(courses) ? courses : []).filter(course => {
+    if (!course) return false;
+    if (excludeCourses.includes(course.course_name)) return false;
+    return true;
+  });
+
+  currentPage = 1;
+  await displayCourses();
+  renderPagination();
+}
+
+async function displayCourses() {
+  const start = (currentPage - 1) * coursesPerPage;
+  const end = start + coursesPerPage;
+  const paginatedCourses = allCourses.slice(start, end);
+
+  const container = document.querySelector(".courses-container");
+  const noData = document.querySelector(".no-data-container");
+  if (!container) return;
+
+  if (paginatedCourses.length === 0) {
+    container.innerHTML = "";
+    if (noData) {
+      noData.innerHTML = `<div class="no-data"><p>${getEmptyStateMessage()}</p></div>`;
+    }
+    return;
+  }
+
+  if (noData) noData.innerHTML = "";
+
+  const cards = await Promise.all(paginatedCourses.map(async (course) => {
+    const progress = Math.round(parseFloat(course.percentage_completed || 0) * 100);
+    const courseDetails = await getCourseDetails(course.course_id);
+
+    const imageUrl = courseDetails?.course_card_image_url
+      ? courseDetails.course_card_image_url
+      : "https://via.placeholder.com/800x400?text=Resource";
+
+    const slug = courseDetails?.slug ? courseDetails.slug : "";
+
+    const isArticles = activeFilter === ARTICLES_FILTER_VALUE;
+
+    const progressText =
+      progress >= 100
+        ? "Completed"
+        : progress > 0
+        ? `In Progress ${progress}%`
+        : isArticles
+        ? ARTICLES_PROGRESS_TEXT
+        : "Start Course";
+
+    const ctaHref = isArticles
+      ? INSIGHTS_URL
+      : `https://courses.instituteofsustainabilitystudies.com/courses/take/${slug}`;
+
+    const ctaText = isArticles
+      ? ARTICLES_CTA_TEXT
+      : (progress >= 100 ? "Completed" : progress > 0 ? "Continue" : "Start Course");
+
+    const progressBarMarkup = isArticles
+      ? ""
+      : `
+        <div class="progress-container">
+          <div class="progress-bar" data-progress="${progress}"></div>
+        </div>
+      `;
+
+    return `
+      <div class="course-card">
+        <img src="${imageUrl}" alt="${course.course_name}">
+        <div class="progress-text">${progressText}</div>
+        <h3>${course.course_name}</h3>
+        ${progressBarMarkup}
+        <a href="${ctaHref}" class="continue-btn" ${isArticles ? `target="_blank" rel="noopener"` : ""}>
+          ${ctaText}
+        </a>
+      </div>
+    `;
+  }));
+
+  container.innerHTML = cards.join("");
+  updateProgressBars();
+}
+
+/* ================================
+   FILTER BUTTON UI
+================================ */
+function setActiveButton(filter) {
+  $$(".filter-btn").forEach(b => b.classList.remove("active"));
+  const btn = $(`.filter-btn[data-filter="${filter}"]`);
+  if (btn) btn.classList.add("active");
+}
+
+/* ================================
+   FILTER CLICK LOGIC
+================================ */
+async function onFilterClick(filter) {
+  activeFilter = filter;
+
+  if (filter === "Whitepaper") {
+    const list = enrolledCourses.filter(course => normalizeText(course.course_name).includes("whitepaper-demo"));
+    await updateCourses(list);
+    return;
+  }
+
+  if (filter === ARTICLES_FILTER_VALUE) {
+    const list = enrolledCourses.filter(course => normalizeText(course.course_name).includes("articles & guide"));
+    await updateCourses(list);
+    return;
+  }
+
+  if (filter === TEMPLATE_FILTER_VALUE) {
+    const list = enrolledCourses.filter(course => normalizeText(course.course_name).includes("template"));
+    await updateCourses(list);
+    return;
+  }
+
+  const filtered = getFilteredEnrollments();
+  await updateCourses(filtered);
+}
+
+/* Bind filter buttons (spinner delay + minimum visible time) */
+$$(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const filter = btn.dataset.filter;
+    setActiveButton(filter);
+
+    showSpinnerDelayed(); // uses SHOW_DELAY_MS
+
+    try {
+      await onFilterClick(filter);
+    } finally {
+      hideSpinnerNow(); // enforces MIN_SPINNER_VISIBLE_MS (if spinner displayed)
+    }
+  });
+});
+
+/* ================================
+   MODAL (lock icons)
+================================ */
+$$(".lock-icon").forEach((icon) => {
+  icon.addEventListener("click", (event) => {
+    event.stopPropagation();
+    event.preventDefault();
+    const modal = document.getElementById("lockedModal");
+    if (modal) modal.style.display = "block";
+  });
+});
+const closeBtn = document.querySelector(".close");
+if (closeBtn) {
+  closeBtn.addEventListener("click", () => {
+    const m = document.getElementById("lockedModal");
+    if (m) m.style.display = "none";
+  });
+}
+
+/* ================================
+   USERID WAITERS
+================================ */
+function waitForUserId(callback) {
+  const interval = setInterval(() => {
+    if (typeof userId !== "undefined") {
+      clearInterval(interval);
+      callback(userId);
+    }
+  }, 100);
+}
+
+/* ================================
+   ENROLLMENTS FETCH
+================================ */
+async function fetchEnrollments(userId) {
+  try {
+    const response = await fetch(`${SERVERLESS_FUNCTION_URL}?userId=${userId}`);
+    if (!response.ok) {
+      console.error(`API Error: ${response.status}`);
+      return [];
+    }
+
+    const data = await response.json();
+
+    try {
+      const today = new Date();
+      const dates = (data.items || [])
+        .map(i => i && i.expired_date ? new Date(i.expired_date) : null)
+        .filter(d => d && !isNaN(d.getTime()) && d >= today);
+      dates.sort((a, b) => a.getTime() - b.getTime());
+      userExpiryDate = dates.length ? dates[0].toISOString() : null;
+    } catch (e) {
+      userExpiryDate = null;
+    }
+
+    const membershipContainer = document.querySelector(".membership-container");
+    const isExpiringSoon = (data.items || []).some(course => {
+      if (!course.expired && course.expired_date && !isNaN(Date.parse(course.expired_date))) {
+        const expiryDate = new Date(course.expired_date);
+        const today = new Date();
+        const twoMonthsFromNow = new Date();
+        twoMonthsFromNow.setMonth(today.getMonth() + 2);
+        return expiryDate <= twoMonthsFromNow && expiryDate >= today;
+      }
+      return false;
+    });
+    if (membershipContainer) membershipContainer.style.display = isExpiringSoon ? "flex" : "none";
+
+    return Array.isArray(data.items) ? data.items : [];
+  } catch (error) {
+    console.error("Error fetching enrollments:", error);
+    return [];
+  }
+}
+
+/* =====================================================================================
+   ✅ handleGridLocking (FULL / ORIGINAL if-else flow kept)
+===================================================================================== */
+async function handleGridLocking(userId) {
+  const enrollments = await fetchEnrollments(userId);
+  enrolledCourses = Array.isArray(enrollments) ? enrollments : [];
+
+  if (!Array.isArray(enrollments)) {
+    console.error("Unexpected API Response: Expected an array but got:", enrollments);
+    return;
+  }
+
+  const nonPaidCourses = [
+    "Preview - ISS Online Platform",
+    "Certificate in Business Sustainability - Free Course",
+    "Diploma in Business Sustainability | User Testing",
+    "ISS Events",
+    "AI for Sustainable Business Growth",
+    "Understanding the Basics of Carbon Footprinting",
+    "Decarbonisation: Achieving Net Zero"
+  ];
+
+  const shortCoursesListLocal = [
+    "ESG Foundations",
+    "Sustainability Strategy and Development",
+    "Carbon & Climate Action",
+    "Circular Economy and Sustainable Products: Foundations",
+    "Waste Management",
+    "Water Management",
+    "Transportation and Business Travel",
+    "Social Impacts and DEI",
+    "Biodiversity Foundations",
+    "Foundations of Sustainable Finance",
+    "Foundations of ESG Reporting",
+    "Foundations of Sustainable Operations",
+    "Understanding Sustainable Supply Chains",
+    "Basics of Green Marketing and Communication",
+    "ESG for Sales Teams",
+    "ROI of Sustainability",
+    "Corporate Culture and Sustainability Performance",
+    "Understanding the Basics of Carbon Footprinting",
+    "Carbon Footprinting and Scope 3 Emissions Deep Dive",
+    "Foundations of Circular Economy"
+  ];
+
+  const activePaidCourses = enrollments
+    .filter((paidCourse) =>
+      !nonPaidCourses.includes(paidCourse.course_name) &&
+      paidCourse.expired === false &&
+      !shortCoursesListLocal.includes(paidCourse.course_name)
+    )
+    .map((enrollment) => enrollment.course_name);
+
+  const freeCourses = enrollments
+    .filter((course) =>
+      nonPaidCourses.includes(course.course_name) &&
+      !shortCoursesListLocal.includes(course.course_name) &&
+      course.course_name !== "ISS Events" &&
+      course.expired !== true
+    )
+    .map((enrollment) => enrollment.course_name);
+
+  const shortCourses = enrollments
+    .filter((course) =>
+      shortCoursesListLocal.includes(course.course_name) &&
+      course.expired !== true
+    )
+    .map((enrollment) => enrollment.course_name);
+
+  const liveEvents = enrollments
+    .filter((course) => course.course_name === "ISS Events" && course.expired !== true)
+    .map((enrollment) => enrollment.course_name);
+
+  const expiredCourses = enrollments
+    .filter((course) => course.expired === true)
+    .map((enrollment) => enrollment.course_name);
+
+  // DOM Elements
+  const myCourseGrid = document.getElementById("my-course");
+  const certGrid = document.getElementById("certificate");
+  const commGrid = document.getElementById("community");
+  const eventGrid = document.getElementById("event");
+  const short_courseGrid = document.getElementById("short");
+  const boardGrid = document.getElementById("leaderboard");
+
+  const getLockedIcon = document.querySelectorAll(".lock-icon");
+
+  if (activePaidCourses.length > 0) {
+    if (myCourseGrid) myCourseGrid.classList.remove("locked");
+    if (short_courseGrid) short_courseGrid.classList.remove("locked");
+    if (certGrid) certGrid.classList.remove("locked");
+    if (boardGrid) boardGrid.classList.remove("locked");
+    if (commGrid) commGrid.classList.remove("locked");
+    if (eventGrid) eventGrid.classList.remove("locked");
+
+    getLockedIcon.forEach((key) => { key.style.visibility = "hidden"; });
+    return;
+
+  } else if (freeCourses.length > 0 && activePaidCourses.length === 0 && shortCourses.length === 0) {
+    if (myCourseGrid) myCourseGrid.classList.remove("locked");
+    if (getLockedIcon[0]) getLockedIcon[0].style.visibility = "hidden";
+
+    $$(".locked a").forEach((link) => {
+      link.removeAttribute("href");
+      link.style.pointerEvents = "none";
+      link.style.cursor = "default";
+    });
+    return;
+
+  } else if (liveEvents.length > 0 && activePaidCourses.length === 0 && shortCourses.length === 0) {
+    if (eventGrid) eventGrid.classList.remove("locked");
+    if (getLockedIcon[4]) getLockedIcon[4].style.visibility = "hidden";
+
+    $$(".locked a").forEach((link) => {
+      link.removeAttribute("href");
+      link.style.pointerEvents = "none";
+      link.style.cursor = "default";
+    });
+    return;
+
+  } else if (shortCourses.length > 0) {
+    if (short_courseGrid) short_courseGrid.classList.remove("locked");
+    if (certGrid) certGrid.classList.remove("locked");
+    if (eventGrid) eventGrid.classList.remove("locked");
+
+    getLockedIcon.forEach((key) => { key.style.visibility = "hidden"; });
+    return;
+
+  } else if (expiredCourses.length > 0 && activePaidCourses.length === 0 && freeCourses.length === 0 && shortCourses.length === 0) {
+    if (myCourseGrid) myCourseGrid.classList.add("locked");
+    if (short_courseGrid) short_courseGrid.classList.add("locked");
+    if (eventGrid) eventGrid.classList.add("locked");
+    if (certGrid) certGrid.classList.add("locked");
+    if (boardGrid) boardGrid.classList.add("locked");
+
+    $$(".locked a").forEach(link => {
+      link.removeAttribute("href");
+      link.style.pointerEvents = "none";
+      link.style.cursor = "default";
+    });
+
+  } else {
+    $$(".locked a").forEach(link => {
+      link.removeAttribute("href");
+      link.style.pointerEvents = "none";
+      link.style.cursor = "default";
+    });
+  }
+}
+
+/* ================================
+   INITIAL LOAD
+================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  // Keep it hidden until we decide to show it (prevents instant flash)
+  hideSpinnerNow();
+
+  waitForUserId(async (userId) => {
+    CURRENT_USER_ID = userId;
+
+    // Show spinner for initial load too (with delay + min visible)
+    showSpinnerDelayed();
+
+    try {
+      await Promise.all([
+        fetchUser(userId),
+        handleGridLocking(userId)
+      ]);
+
+      activeFilter = "Whitepaper";
+      setActiveButton("Whitepaper");
+
+      const whitepaperCourses = enrolledCourses.filter(course =>
+        normalizeText(course.course_name).includes("whitepaper-demo")
+      );
+
+      await updateCourses(whitepaperCourses);
+    } finally {
+      hideSpinnerNow();
+    }
+  });
+});
+</script>
+
+
+
+
+

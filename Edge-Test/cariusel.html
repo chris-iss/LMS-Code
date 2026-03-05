@@ -1,0 +1,114 @@
+<style>
+      /* Position arrows at the bottom */
+  /* Bottom button container */
+.carousel-indicators-container{
+  display:flex;
+  justify-content:center;
+  gap:12px;            /* little space between buttons */
+  margin-top:15px;
+}
+
+/* Reset Bootstrap’s full-height/15% width controls */
+.carousel-control-prev,
+.carousel-control-next{
+  position: static;    /* let the container position them */
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0;
+  border: 0;
+  background: #fff;    /* small white circular buttons */
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  opacity: 1;          /* kill the default .5 opacity */
+}
+
+/* Make the arrows visible on white and a bit larger */
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+  filter: none;        /* dark icons because of .carousel-dark */
+  background-size: 60% 60%;
+}
+
+/* Optional hover focus states */
+.carousel-control-prev:hover,
+.carousel-control-next:hover,
+.carousel-control-prev:focus,
+.carousel-control-next:focus{
+  opacity: 1;
+  transform: translateY(-1px);
+}
+</style>
+
+
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="left-banner" id="hide-banner-info">
+          <div class="banner-content">
+            <p>Advance your impact with trusted ISS sustainability courses.</p>
+            <a href="https://courses.instituteofsustainabilitystudies.com/pages/discover" class="enroll-btn">Enrol Today</a>
+          </div>
+          <div class="banner-image">
+            <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"></script>
+            <!-- TrustBox widget - Mini -->
+            <div class="trustpilot-wrapper">
+              <div id="pilot" class="trustpilot-widget" data-locale="en-GB" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="65a80331fe59a0421a2a056c" data-style-height="150px" data-style-width="100%" data-theme="dark">
+                <a href="https://uk.trustpilot.com/review/devopiss.wpenginepowered.com" target="_blank" rel="noopener">Trustpilot</a>
+              </div>
+            </div>
+            <!-- End TrustBox widget -->
+          </div>
+        </div>
+      </div>
+      <!-- Additional carousel items can be added below -->
+      <div class="carousel-item">
+        <div class="left-banner">
+          <div class="banner-content">
+            <p>Take the next step towards sustainability with our expert-led courses.</p>
+            <a href="https://courses.instituteofsustainabilitystudies.com/pages/discover" class="enroll-btn">Enrol Today</a>
+          </div>
+          <div class="banner-image">
+            <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"></script>
+            <!-- TrustBox widget - Mini -->
+            <div class="trustpilot-wrapper">
+              <div id="pilot" class="trustpilot-widget" data-locale="en-GB" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="65a80331fe59a0421a2a056c" data-style-height="150px" data-style-width="100%" data-theme="dark">
+                <a href="https://uk.trustpilot.com/review/devopiss.wpenginepowered.com" target="_blank" rel="noopener">Trustpilot</a>
+              </div>
+            </div>
+            <!-- End TrustBox widget -->
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="left-banner">
+          <div class="banner-content">
+            <p>Become a sustainability leader with our hands-on courses.</p>
+            <a href="https://courses.instituteofsustainabilitystudies.com/pages/discover" class="enroll-btn">Enrol Today</a>
+          </div>
+          <div class="banner-image">
+            <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"></script>
+            <!-- TrustBox widget - Mini -->
+            <div class="trustpilot-wrapper">
+              <div id="pilot" class="trustpilot-widget" data-locale="en-GB" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="65a80331fe59a0421a2a056c" data-style-height="150px" data-style-width="100%" data-theme="dark">
+                <a href="https://uk.trustpilot.com/review/devopiss.wpenginepowered.com" target="_blank" rel="noopener">Trustpilot</a>
+              </div>
+            </div>
+            <!-- End TrustBox widget -->
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Buttons placed at the bottom of the carousel -->
+    <div class="carousel-indicators-container">
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
